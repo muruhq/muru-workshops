@@ -57,8 +57,22 @@ PyPI, not when it merges. OUTLINE.md's known blockers name the issue.
 Issues of both repositories are on the Muru project board
 (https://github.com/users/GrahamDumpleton/projects/1); issues here are
 not added to it automatically, so add each one with `gh project
-item-add` and set its Status, Priority and Size, following the board
+item-add` and set its Priority, Size and Order, following the board
 rules in Muru's AGENTS.md.
+
+Every open issue carries exactly one status label, which is where it
+stands: `status:triage` while it waits for the maintainer to decide
+where it goes, `status:next` once it is picked to be worked on next,
+`status:in-progress` while it is worked on, `status:backlog` for work
+accepted but not for now, and `status:icebox` for work kept with no
+commitment to do it. A speculative idea is labelled `idea` as well,
+whatever its status. A new issue gets `status:triage`, and the
+maintainer moves it from there, except a problem fixed along with the
+work that found it, which gets `status:next`. The label is the source of
+truth and the board's Status follows it: triage, backlog and icebox are
+Backlog there, and closing an issue, when its status label comes off,
+moves it to Done. Work taken up has its label changed to
+`status:in-progress` and moves to In Progress on the board.
 
 Every problem found along the way gets an issue when it is found, in
 whichever repository it belongs to, without waiting to be asked: a Muru
