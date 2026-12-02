@@ -33,7 +33,8 @@ such as a report. Open the application and look at `report()`.
 It answers with an empty body and an `X-Muru-Sendfile` header naming
 the file. The edge sends the file in its place, as nginx does with
 `X-Accel-Redirect`, but only from the directories the release's
-`sendfile_roots` lists, here `site/reports`.
+`sendfile_roots` lists, here `reports` in its source,
+`site/app/reports`.
 
 ```{execute}
 :id: get-report

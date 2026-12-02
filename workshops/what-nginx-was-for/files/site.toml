@@ -1,15 +1,15 @@
 # The shop: one application and one directory of static files on one
 # virtual host. Paths are relative to this file, so the site's
 # directories are named as they lie beside it; the release's own error
-# pages are the exception, relative to its source.
+# pages and file hint roots are the exceptions, relative to its source.
 
 [app.shop.release.r1]
 source = "site/app"
 entrypoint = "shop:application"
 
 # The edge may send files the application names with X-Muru-Sendfile,
-# but only from here.
-sendfile_roots = ["site/reports"]
+# but only from here, site/app/reports.
+sendfile_roots = ["reports"]
 
 # Replace the application's own 404 with the error page below, for
 # clients that ask for HTML. API clients keep the application's answer.

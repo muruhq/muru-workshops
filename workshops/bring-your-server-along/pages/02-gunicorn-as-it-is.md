@@ -76,9 +76,7 @@ shows what gunicorn printed.
 ```
 
 `muructl release list` shows the release as one instance of the
-`gunicorn` profile, and `show_processes.py` the gunicorn master and
-its two workers beside the edge, under a log relay of their own that
-writes what gunicorn prints to the release's log.
+`gunicorn` profile.
 
 ```{execute}
 :id: list-gunicorn
@@ -87,19 +85,18 @@ writes what gunicorn prints to the release's log.
 muructl release list orders
 ```
 
+`muructl status --processes` lists every process below the daemon.
+
 ```{execute}
 :id: show-gunicorn
 :session: client
 :wait: prompt
-python show_processes.py {{ app_port }}
+muructl status --processes
 ```
 
-Last, declare the site's virtual host and route, from `routes.toml`;
-the comment at its top says why the next page needs them.
-
-```{execute}
-:id: apply-routes
-:session: client
-:wait: prompt
-muructl apply -f routes.toml
-```
+Beside the `edge`, the release has a `relay`, a log relay of its own
+that writes what gunicorn prints to the release's log. Under it is the
+`server`, `orders@r1 instance 0`, which is gunicorn's master, and
+below that its two workers as `server-worker`, each a `gunicorn
+worker`. The daemon started the master; the master forked its workers,
+as it always does.

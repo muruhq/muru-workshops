@@ -61,7 +61,10 @@ in development:
 
 In production, `manage.py collectstatic` copies every app's files into
 `STATIC_ROOT`, and something in front serves that directory. Under
-Muru's daemon that is a static route at the edge.
+Muru, each release has a static directory of its own, `MURU_STATIC_DIR`,
+for `STATIC_ROOT` to name. A `[[tool.muru.static]]` entry with `dir =
+"static:"` has the edge serve it, and `collectstatic` run as a
+`before_fork` command fills it before the release's workers start.
 
 ## When a view raises
 

@@ -57,10 +57,16 @@ Read the startup lines from the top:
 - `muru: serving shop:app on ...` is `muructl` itself, with the
   address, the workers and the threads each has.
 
+- `muru: data`, `media`, `uploads` and `static` name the directories
+  the application is given for the files it keeps, such as a SQLite
+  database, for files people upload and for built static files. They
+  are kept from one run to the next and never put in the project;
+  this workshop keeps them under `muru/state` in your workspace.
+
 - `muru: development mode: ...` lists what a development run does
   differently from the daemon, which is how Muru runs in production:
-  error pages show tracebacks, nothing is kept between runs, the run
-  reloads when a source file changes, and only loopback is served.
+  error pages show tracebacks, no releases are kept, the run reloads
+  when a source file changes, and only loopback is served.
 
 - `muru: dashboard on ...` is where the dashboard is, which the last
   page opens.
@@ -71,8 +77,8 @@ Read the startup lines from the top:
 
 - `muru: admin socket ...` is where `muructl`'s own commands, such as
   `muructl status` and `muructl logs --access`, reach this run from
-  another terminal. It and the pid file are in a directory of the
-  run's own, named after the run's instance ID.
+  another terminal. It is in a directory of the run's own, named after
+  the run's instance ID, as the pid file's directory is.
 
 - `muru: muructl commands run from ... reach this run` names the
   directory to run those commands from. With several runs on one

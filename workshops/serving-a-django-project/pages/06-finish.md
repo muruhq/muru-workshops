@@ -10,10 +10,14 @@ You have served a Django project under `muructl run`.
   them. The host imported the project once, settings, apps and models,
   and forked the workers from it.
 
+- The settings keep the database in `MURU_DATA_DIR`, the data
+  directory Muru gives the application, never in the project, and
+  `muructl exec` ran `migrate` against the same database the run uses.
+
 - Only `runserver` serves static files on its own. Under any other
   server, `staticfiles_urlpatterns()` serves them while `DEBUG` is on,
   and in production a `[[tool.muru.static]]` entry in the project has
-  the edge serve `STATIC_ROOT`.
+  the edge serve `STATIC_ROOT`, the release's own static directory.
 
 - Django answers a failing view with its debug page, or its
   `handler500`; `DEBUG_PROPAGATE_EXCEPTIONS` hands the exception to

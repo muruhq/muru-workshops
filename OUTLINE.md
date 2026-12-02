@@ -43,8 +43,8 @@ Everything the workshops say about Muru comes from its documentation,
 its source and the installed release, never from memory.
 
 - `reference/muru` is a git submodule of the Muru repository at the
-  tag of the release the workshops teach, `v0.1.0-alpha.33` (published
-  on PyPI as 0.1.0a33). The user documentation under `docs/tutorials`,
+  tag of the release the workshops teach, `v0.1.0-alpha.38` (published
+  on PyPI as 0.1.0a38). The user documentation under `docs/tutorials`,
   `docs/explanation` and `docs/howto` is authoritative for released
   behaviour. `CHANGELOG.md` says which release added what, which is how
   to tell whether a feature is released. The design specification
@@ -343,16 +343,16 @@ on), asks what a client gets when its worker dies mid-POST (502 from
 the edge), sends `POST /crash`, and lists the processes to show the
 replacement forked from the same host. Page 7 opens `docs/releases.md`
 (the daemon, a separate edge, releases side by side, blue/green,
-canary, preview, rollback), runs `muructl render hello . ...` with
-the run's settings to show them as a release table, and stops the
-server.
+canary, preview, rollback), runs `muructl render hello . ...
+--release r1` with the run's settings to show them as a release table
+for `muructl apply`, and stops the server.
 
 - Format: two terminals and files, with a viewer area for the
   documents and the application. Ships `hello.py`,
   `docs/serving-python.md`, `docs/muru-processes.md` and
   `docs/releases.md`.
 
-- Requires: `muructl==0.1.0a33`; `curl`.
+- Requires: `muructl==0.1.0a38`; `curl`.
 
 - Source: `docs/explanation/architecture.md`,
   `docs/tutorials/first-wsgi-app.md`, `docs/howto/daemon.md`, and the
@@ -392,7 +392,7 @@ one), sends five rounds, describes what it shows, and stops the shop.
 - Format: two terminals and files, viewer area. Ships `shop.py`,
   `send_requests.py` and `docs/where-output-goes.md`.
 
-- Requires: `muructl==0.1.0a33`, `flask==3.1.3`;
+- Requires: `muructl==0.1.0a38`, `flask==3.1.3`;
   `curl`. Variables `app_port` (8080) and `dashboard_port` (8081).
 
 - Source: `docs/tutorials/first-wsgi-app.md`, `docs/howto/logging.md`,
@@ -436,7 +436,7 @@ and is self-signed on every machine.
 - Format: two terminals and files, viewer area. Ships `greeting.py`,
   `watch.py` and `docs/reloading.md`.
 
-- Requires: `muructl==0.1.0a33`; `curl`. Variables
+- Requires: `muructl==0.1.0a38`; `curl`. Variables
   `app_port` (8080), `dashboard_port` (8081) and `https_port` (8443).
 
 - Source: `docs/tutorials/first-wsgi-app.md`, `docs/howto/https.md`,
@@ -479,7 +479,7 @@ and stops the server.
   `catalog.py`, `hooks.py`, `fork_demo.py` and
   `docs/preload-and-fork.md`.
 
-- Requires: `muructl==0.1.0a33`; `curl`.
+- Requires: `muructl==0.1.0a38`; `curl`.
 
 - Source: `docs/explanation/preload.md`, `muructl run --help`,
   gunicorn's `preload_app` setting, uvicorn's `_subprocess.py`.
@@ -513,7 +513,7 @@ Binder has no free-threaded interpreter.
 - Format: two terminals and files, viewer area. Ships `work.py`,
   `load.py` and `docs/processes-and-threads.md`.
 
-- Requires: `muructl==0.1.0a33`; `curl`.
+- Requires: `muructl==0.1.0a38`; `curl`.
 
 - Source: `docs/explanation/process-models.md`, gunicorn's design
   documentation, Granian's README, mod_wsgi's `WSGIDaemonProcess`
@@ -558,7 +558,7 @@ closes it with `by=edge code=1001` at once.
   `docs/two-interfaces.md`. Variables `app_port` (8080) and
   `dashboard_port` (8081).
 
-- Requires: `muructl==0.1.0a33`, `flask==3.1.3`,
+- Requires: `muructl==0.1.0a38`, `flask==3.1.3`,
   `fastapi==0.162.0`, `websockets==17.3`; `curl`.
 
 - Source: `docs/howto/mounts.md`, `docs/howto/starlette-and-fastapi.md`,
@@ -586,16 +586,16 @@ counts every two seconds by the text after "Served by", errors and
 requests with no answer), quizzes how many requests go unanswered (0),
 deploys `releases/v2` and lists `r1` as retained. Page 5 rolls back,
 stops the traffic and checks its totals in `traffic.log` for `no
-answer: 0`. Page 6 runs `show_processes.py` (the daemon, the edge, each
-release's log relay, host and workers), quizzes what `muructl daemon stop`
+answer: 0`. Page 6 runs `muructl status --processes` and reads its
+`ROLE` and `WHAT` columns (the daemon, the edge, each release's host,
+log relay and workers), quizzes what `muructl daemon stop`
 without `--shutdown` does to requests (nothing: the edge and hosts go
 on serving), and shuts the daemon down.
 
 - Format: two terminals and files, viewer area. Ships `releases/v1`,
-  `releases/v2`, `traffic.py`, `show_processes.py` and
-  `docs/deploying.md`.
+  `releases/v2`, `traffic.py` and `docs/deploying.md`.
 
-- Requires: `muructl==0.1.0a33`; `curl`, `ps`.
+- Requires: `muructl==0.1.0a38`; `curl`.
   Variables `app_port` (8080) and `muru_run_dir` (`/tmp/muru-deploy`).
 
 - Source: `docs/howto/daemon.md`, gunicorn's signals documentation.
@@ -610,9 +610,10 @@ when it misbehaves?
 Page 2 opens `docs/canary.md` (a canary built from two deployments and
 weights; a rollout under the daemon: hold, preview, steps, gates
 judged against the baseline, promotion and rollback), starts the
-daemon, deploys `releases/v1` and applies `routes.toml` (a default host
-and one route, which the previews need). Page 3 deploys `releases/v2`
-with `--hold`, shows it held, and previews it with `Muru-Preview: r2`.
+daemon and deploys `releases/v1`. Page 3 deploys `releases/v2` with
+`--hold`, shows it held, and previews it with the header `muructl
+preview greeter@r2 --header` prints, the release's ID and its preview
+secret.
 Page 4 starts `traffic.py` and runs `muructl rollout canary
 greeter@r2 --steps 10,50 --hold 10s --min-requests 20 --wait`, about
 20 seconds, then `rollout status` shows it promoted. Page 5 holds
@@ -623,9 +624,9 @@ status` and `r3` kept warm, stops the traffic and shuts the daemon
 down.
 
 - Format: two terminals and files, viewer area. Ships `releases/v1`
-  to `v3`, `routes.toml`, `traffic.py` and `docs/canary.md`.
+  to `v3`, `traffic.py` and `docs/canary.md`.
 
-- Requires: `muructl==0.1.0a33`; `curl`. Variables
+- Requires: `muructl==0.1.0a38`; `curl`. Variables
   `app_port` (8080) and `muru_run_dir` (`/tmp/muru-canary`).
 
 - Source: `docs/howto/rollouts.md`, `docs/howto/traffic.md`.
@@ -641,7 +642,8 @@ Page 2 opens `docs/nginx-and-the-edge.md` (a typical nginx
 configuration for the shop, and a table of what replaces each part)
 and `site.toml`, whose paths are relative to it, starts the daemon
 and applies it: the
-release of `site/app/shop.py` with `sendfile_roots`, `error_override`
+release of `site/app/shop.py` with `sendfile_roots` naming
+`reports` in its source, `error_override`
 for 404 with `html_only`, and `error_pages` for 404 and
 `503:maintenance`; a default host; a static route at `/static/` with a
 one-hour cache; a route to the application. Page 3 shows the style
@@ -659,7 +661,7 @@ the daemon down.
   application, static files with a `.gz` variant, a report, two error
   pages), `site.toml` and `docs/nginx-and-the-edge.md`.
 
-- Requires: `muructl==0.1.0a33`; `curl`, `sed`.
+- Requires: `muructl==0.1.0a38`; `curl`, `sed`.
   Variables `app_port` (8080) and `muru_run_dir` (`/tmp/muru-edge`).
 
 - Source: `docs/howto/static-files.md`, `compression.md`,
@@ -674,25 +676,25 @@ Can an existing gunicorn deployment move to Muru one step at a time?
 Page 2 opens `docs/cutting-over.md` (a managed server release, a
 native release canaried against it, and when to choose which server)
 and `orders/orders.py`, whose responses name `SERVER_SOFTWARE`
-(`gunicorn/26.2.0`, then `muru/0.1.0a33`), starts the daemon and
+(`gunicorn/26.2.0`, then `muru/0.1.0a38`), starts the daemon and
 deploys `muructl deploy orders orders
 --server gunicorn -- gunicorn --workers 2 --bind '{bind}'
 orders:application`, shows gunicorn answering through the edge, the
-release as `1 gunicorn`, the gunicorn master and workers under a log
-relay of their own beside the edge, and applies `routes.toml`. Page 3 deploys the same directory
-with `--entrypoint orders:application --processes 2 --hold` and
-previews it. Page 4 canaries it against gunicorn under `traffic.py`
+release as `1 gunicorn`, and `muructl status --processes` with the
+gunicorn master as `server` and its workers as `server-worker` under a
+log relay of their own beside the edge. Page 3 deploys the same
+directory with `--entrypoint orders:application --processes 2 --hold`
+and previews it with `muructl preview orders@r2 --header`. Page 4 canaries it against gunicorn under `traffic.py`
 until it is promoted. Page 5 quizzes what a rollback to gunicorn does
 (moves the traffic at once), rolls back, checks the traffic's totals
 and shuts the daemon down. This is the one workshop that installs
 another server.
 
 - Format: two terminals and files, viewer area. Ships `orders/`,
-  `routes.toml`, `traffic.py`, `show_processes.py` and
-  `docs/cutting-over.md`.
+  `traffic.py` and `docs/cutting-over.md`.
 
-- Requires: `muructl==0.1.0a33`, `gunicorn==26.2.0`;
-  `curl`, `ps`. Variables `app_port` (8080) and `muru_run_dir`
+- Requires: `muructl==0.1.0a38`, `gunicorn==26.2.0`;
+  `curl`. Variables `app_port` (8080) and `muru_run_dir`
   (`/tmp/muru-server`).
 
 - Source: `docs/howto/managed-servers.md`, `docs/howto/rollouts.md`.
@@ -744,6 +746,119 @@ page helps. The framework workshops (2 to 4) can be taken in any order
 after the first; a learner who uses only one framework takes that one.
 Each edits the project through actions (`file-write` appends,
 `editor-insert`, `editor-replace`), so the learner still types nothing.
+
+### What was checked against 0.1.0a38
+
+Checked on CPython 3.14, macOS, in a scratch environment holding
+`muructl` 0.1.0a38 from PyPI and the workshops' frameworks, every page's
+commands run by hand against the release and compared with what the
+page says, and every workshop self-tested on 2026-11-29, when the pins
+moved from 0.1.0a33 (muru-workshops#23 to #27 and #29). The self-tests
+ran on copies whose ports and run directories were moved off the
+defaults, three at a time. 0.1.0a34 to 0.1.0a37 were never pinned here;
+their changes are covered below too.
+
+- `muructl run` prints four more start-up lines, `data`, `media` (`a
+  file hint root`), `uploads` and `static`, naming the application's
+  data directory and its parts and the run's own directory for built
+  static files (a34 #849, #850), and the development mode line says
+  `no releases are kept` where it said `nothing is persisted`. The
+  directories are `runs/NAME-HASH` in the user state directory and are
+  kept after the run exits, and the pid file moved under the state
+  directory, `run/run-ID/pid`, with only the admin socket left in the
+  runtime directory (a37 #948). Every run workshop now keeps them in
+  the workspace (see the decision on a development run's state). I.1
+  page 3 and I.2 page 2 describe the lines.
+
+- `muructl run` with a relative `MURU_STATE_DIR` fails, `argument
+  --sendfile: mount '': roots are not absolute paths`
+  (muruhq/muru#1026); an absolute one works, and an empty one falls
+  back to the user state directory.
+
+- `muructl status --processes` fits the terminal (a34 #840): figure
+  columns that do not fit are left out and named on the last line, a
+  long `WHAT` ends with an ellipsis, and under the daemon the state
+  directory is on a line of its own, `daemon  state DIR`, with the
+  daemon's row `user daemon`. At 80 columns the daemon's table fits
+  with `BUSY`, `QUEUE`, `P95` and `GIL/LAG` left out. A managed server's
+  instance is `server`, `orders@r1 instance 0: gunicorn`, with its
+  workers as `server-worker`, `gunicorn worker`, without `--all` (a34
+  #841). I.7 page 6 and I.10 page 2 run it, and both
+  `show_processes.py` helpers are gone (muru-workshops#25). The edge's
+  figures wrap to two lines in a terminal of 90 columns (I.1 page 5).
+
+- A held release is previewed only with its preview secret (a37 #928):
+  `Muru-Preview: r2` is answered by the serving release with
+  `muru-preview: ignored`, `muructl preview greeter@r2 --header` prints
+  `Muru-Preview: r2.SECRET`, and `muructl preview greeter@r2` opens a
+  one-time link. `muructl deploy --hold` prints a second line, `muru:
+  muructl preview greeter@r2 opens a preview of it`, and `release list`
+  says `held: not serving; muructl preview greeter@r2 previews it`. A
+  preview and a canary both reach a held release on a daemon with no
+  host or route declared, which the 0.1.0a8 record below found they did
+  not, so I.8 and I.10 no longer apply a `routes.toml`
+  (muru-workshops#29).
+
+- `muructl render` needs `--release ID` (a37 #932) and otherwise exits
+  1 with `name the release with --release ID`; its comments name the
+  file `muru.deploy.toml` and give `muructl apply -f muru.deploy.toml`
+  (a37 #931). I.1 page 7, II.1 page 6 and II.6 page 7 pass `--release
+  r1`, and II.1 writes `muru.deploy.toml`.
+
+- A relative `sendfile_roots` entry is taken from the release's source
+  (a34 #847), so I.9's `site/reports`, relative to `site.toml`, failed
+  the apply; the reports moved into the source as `site/app/reports`
+  and `sendfile_roots = ["reports"]`. `"../reports"` is turned into
+  `source:reports` and refused (muruhq/muru#1027). The apply's errors
+  name the release and the setting, which I.9 page 2's hint now says.
+  The report is still served with `ETag`, `Last-Modified` and ranges.
+
+- The GIL stall timeout answers every request the stalled worker held
+  at once, `502` with `reason=worker_stalled`, `/check` after about ten
+  seconds and `/health` about a second less (a34 #836); II.7 page 4 and
+  its finish page say so again (muru-workshops#23).
+
+- A reload's new workers' `post_fork` and `on_ready` lines print before
+  `switched to release r2`, eight reloads of eight (a34 #838); II.5
+  page 3 lists them in one order again (muru-workshops#24).
+
+- The host logs `preloaded APP in N ms` before `on_load` runs, then a
+  line after each hook, `on_load hook ran in 0 ms` and `pre_fork hook
+  ran in 0 ms` (a34 #846); II.5 page 2 reads them (muru-workshops#26).
+  Under `--preload false` a worker's `imported` line and its hooks'
+  output arrive in either order (muruhq/muru#1028), which no page
+  relies on.
+
+- The Flask shop's database is in Flask's instance folder, set to
+  `MURU_DATA_DIR`, with `SHOP_DATABASE` gone; page 4 appends an `env`
+  table for `FLASK_PROPAGATE_EXCEPTIONS`. The Django project's database
+  is `DATA_DIR / "db.sqlite3"` with `DATA_DIR` from `MURU_DATA_DIR`,
+  and `STATIC_ROOT` comes from `MURU_STATIC_DIR`, as Muru's data
+  directory guide gives them; `(cd mysite && muructl exec -- python
+  manage.py migrate)` migrates the database the run then serves, with
+  or without the run up (a35 #859), and page 3 names the `static:`
+  entry and the `collectstatic` gate (muru-workshops#27). The shop's
+  page 5 says that two `static` start-up lines are printed.
+
+- The unknown-key error of `[tool.muru]` lists keys up to `services`
+  (a38 #488; II.1 page 5), and `--print-config` ends with a line naming
+  the tables it takes as they are written, `# Used as
+  notes/pyproject.toml has them: env, timeouts.` (II.1 page 6).
+
+- `muructl debug stacks` shows Muru's breakpoint hook and the wait
+  below the `breakpoint()` line (II.8 page 2, which said the stack
+  ended there).
+
+- Unchanged and checked: I.3's reload, failed reload and HTTPS lines;
+  I.4's import check, `--preload true` and `post_fork`; I.5's figures
+  (`/wait` 73 a second with eight threads, `/compute` 20 with two
+  processes, on 10 CPUs); I.6's mounts, WebSocket lines and dashboard
+  API; I.7's deploy and rollback under traffic; I.9's static headers,
+  304, gzip, Brotli, error and maintenance pages; I.10's gunicorn
+  release, canary and rollback; II.4's lifespan failure, threads and
+  loop stall; II.6's reload patterns, certificates and run table;
+  II.7's soft and hard timeouts and access log filters; II.8's attach,
+  expiry and `debug exec`.
 
 ### What was checked against 0.1.0a33
 
@@ -1387,7 +1502,8 @@ it, adds the file to `.gitignore`, and quizzes where `reload_include` belongs
 a flag against the table, runs `--processes 1`, then misspells
 `threads` and puts it right. Page 6 runs `--print-config` with
 `--processes 1` to show each setting with the layer it came from, then
-writes `muructl render notes notes` to `muru.daemon.toml`, opens it and
+writes `muructl render notes notes --release r1` to `muru.deploy.toml`,
+opens it and
 reads the release, with nothing of the run table or the one-run flag
 in it.
 
@@ -1401,15 +1517,16 @@ in it.
 
 What does a Flask project need to change to run under Muru?
 
-Ships `shop/` (a `create_app` factory reading `FLASK_` settings, a
-pool of one SQLite connection opened when it is made, views, a
-template and a stylesheet) and `docs/flask-and-muru.md`. Page 2
+Ships `shop/` (a `create_app` factory reading `FLASK_` settings, with
+its instance folder in `MURU_DATA_DIR` for the database, a pool of one
+SQLite connection opened when it is made, views, a template and a
+stylesheet) and `docs/flask-and-muru.md`. Page 2
 quizzes and shows the factory served without `factory = true`, then
 adds it and opens the shop in a pane. Page 3 shows a pool per worker
 from `/pool`, then `factory_phase = "host"` and one pool for both,
 and removes it. Page 4 sets `[tool.muru.logging.python] level =
 "INFO"`, shows Flask's own 500 for `/stock`, adds
-`FLASK_PROPAGATE_EXCEPTIONS` to the table's `env`, and shows Muru's
+an `env` table with `FLASK_PROPAGATE_EXCEPTIONS`, and shows Muru's
 page in the pane. Page 5 shows Flask serving `/static/shop.css` from a
 worker, then the edge serving it from `[[tool.muru.static]]`, read
 with `muructl logs --access` run from `shop`, and points at the
@@ -1426,8 +1543,11 @@ What changes when `runserver` is not the server?
 Ships `mysite/` (`startproject` and `startapp` output from Django
 6.1.2, with a `Product` model, a migration that adds three, a sync
 `index`, a failing `stock`, an async `ping`, and `ALLOWED_HOSTS =
-["*"]`) and `docs/django-and-muru.md`. Page 2 runs `python
-mysite/manage.py migrate` and starts `muructl run mysite --port
+["*"]`, the database in `MURU_DATA_DIR` and `STATIC_ROOT` in
+`MURU_STATIC_DIR`) and `docs/django-and-muru.md`. Page 2 opens the
+settings at the data directory, runs `muructl exec -- python manage.py
+migrate` in `mysite`, so the migration uses the run's data directory,
+and starts `muructl run mysite --port
 {{ app_port }}`, which reloads on change as a development run does. Page 3 opens the unstyled admin, quizzes who
 serves `/static/`, adds `staticfiles_urlpatterns()` and reloads it.
 Page 4 shows Django's debug page for `/stock`, adds
@@ -1620,7 +1740,7 @@ and the hosts have it.
 
 **Muru is installed per workshop, pinned.** Each workshop declares an
 `environment` whose `requirements.txt` pins `muructl` to the release in
-`reference/muru`, written the PyPI way (`0.1.0a33`). An exact pin needs
+`reference/muru`, written the PyPI way (`0.1.0a38`). An exact pin needs
 no `--pre`. The runtime library, `muru`, is not installed: muructl puts
 the copy matching its own version on the application's path, unpacked
 once into its user cache, or into the workspace where a workshop sets
@@ -1654,7 +1774,7 @@ instructions say what to look for and stay short. Other servers are
 described, never installed, except in workshop 10.
 
 **Learners never type code.** Every command and file change arrives
-through an action. Shipped helpers such as `show_processes.py` do the
+through an action. Shipped helpers such as `traffic.py` do the
 inspecting, so the commands on the page stay short.
 
 **Ports are variables.** `app_port` (default 8080) for HTTP,
@@ -1705,8 +1825,27 @@ directory of the workshop's own also keeps it apart from a daemon the
 learner runs, whose default on macOS is `/tmp/muru-UID`. The daemon is
 started in the background with `muructl daemon start --listen
 127.0.0.1:{{ app_port }}`, and stopped with `muructl daemon stop
---shutdown` before the finish page; the run directory's few small
-files stay behind in `/tmp`.
+--shutdown` before the finish page. From 0.1.0a37 the run directory
+holds sockets and nothing else, the files a running daemon keeps
+being under `run` in the state directory, so it stays behind empty in
+`/tmp`.
+
+**A development run's state stays in the workspace too.** From
+0.1.0a34 `muructl run` gives the application a data directory and a
+static directory, `runs/NAME-HASH` in the user state directory, kept
+after the run exits, and from 0.1.0a37 keeps its pid file under the
+state directory as well. `MURU_STATE_DIR` moves all of them, but a run
+refuses a relative one (muruhq/muru#1026) and a manifest's `env` is
+fixed text, so every workshop that runs `muructl run` declares a
+variable `muru_state_dir`, exported as `MURU_STATE_DIR`, with no
+default. Its welcome page fills it with an `execute-capture` of `echo
+"$PWD/muru/state"`, the workspace's own path, and the version check
+fails until it is set. An empty `MURU_STATE_DIR`, before the capture or
+after Reset Progress, falls back to the user state directory, so the
+run still starts. The registry of running instances is always in the
+user state directory, whatever `MURU_STATE_DIR` says, and the run's
+sockets stay in the user's runtime directory; both are gone when the
+run exits.
 
 **Prediction before execution, sparingly.** The audience is
 experienced, so a quiz appears only where predicting the result teaches
@@ -1719,8 +1858,8 @@ later page depends on, such as a server that must be up, usually a
 success.
 
 **Platforms.** `linux` and `macos`, as Muru's wheels are. Commands are
-POSIX and `ps` is called with POSIX options (`-e -o pid=,ppid=,args=`)
-so they work on both.
+POSIX so they work on both, and the process listings come from
+`muructl status --processes` rather than `ps`.
 
 **Done** means lint is clean, `just test <name>` is green, the
 workshop is in the index and the README, and its entry here is true.
@@ -1769,40 +1908,28 @@ workshop is in the index and the README, and its entry here is true.
 
 ## Known blockers
 
-- **The daemon's sockets need a short run directory.** A release's
-  worker sockets are `RUN/apps/APP/RID/RID/worker-N.sock`, about 31
-  bytes plus the application's name below the run directory, and a
-  path past the platform's limit (104 bytes on macOS, 108 on Linux)
-  stops the edge or the release ("path must be shorter than SUN_LEN").
-  `muructl daemon start` then waits its full 30 seconds before saying
-  the daemon did not answer. A relative run directory lets the daemon
-  start but not a release, whose workers never come up. Worked around
-  with `muru_run_dir` under `/tmp`; see the decision on daemon state.
-  muruhq/muru#82 makes the daemon say so at start.
+- **The daemon's sockets need a short run directory.** A socket's
+  path is limited to about a hundred bytes (104 on macOS, 108 on
+  Linux). From 0.1.0a37 the longest is 30 bytes below the run
+  directory whatever the application is called (`h/NUMBER/worker-N.sock`),
+  and a run directory too long for them is refused at start with a
+  message saying so, but one inside a workspace in a checkout is still
+  too deep, and a relative one is not allowed. Worked around with
+  `muru_run_dir` under `/tmp`; see the decision on daemon state.
 
 - **A breakpoint under `muructl run` could not be attached to** up to
   0.1.0a10: the debug commands went through the daemon and answered
   `no daemon is running`. Fixed in 0.1.0a11 (muruhq/muru#68
   and #69): the run has an admin socket, and workshop II.8 attaches.
 
-- **A GIL stall answers only the stuck request at once** from 0.1.0a27
-  (muruhq/muru#836): the stalled worker's other requests wait for the
-  kill and get `worker_crashed`. Workshop II.7 page 4 says what the
-  release does and names the issue; muru-workshops#23 restores the
-  page once the fix is released.
-
-- **A reload's lines can interleave between releases** under `muructl
-  run` (muruhq/muru#838). Workshop II.5 page 3 tells the learner to
-  read them release by release; muru-workshops#24 restores the plain
-  order once it is fixed.
-
-- **`muructl status --processes` does not fit a daemon workshop's
-  terminal** (muruhq/muru#840): the daemon's row carries the state
-  directory in the workspace, and the table runs to about 170
-  columns. It also names gunicorn's master `python3.14` and lists its
-  workers only under `--all` (muruhq/muru#841). Workshops I.7 page 6
-  and I.10 page 2 keep their own `show_processes.py` until then;
-  muru-workshops#25 moves them to Muru's view, as I.1 already is.
+- **`muructl run` refuses a relative `MURU_STATE_DIR`**
+  (muruhq/muru#1026): the media root reaches the host relative, and
+  the run stops with `roots are not absolute paths`. Every workshop
+  that runs `muructl run` captures the workspace's absolute path into
+  `muru_state_dir` on its welcome page instead of setting
+  `MURU_STATE_DIR: muru/state` in its manifest's `env`, as the daemon
+  workshops do; muru-workshops#30 moves them to the manifest once it
+  is fixed.
 
 - **The course scaffold's welcome messages repeat the description.**
   `course init` in jupyterlab-workshop 0.30.0 writes "workshops: Guided
@@ -1896,6 +2023,19 @@ reload read release by release, and II.7 page 4 the GIL stall as this
 release answers it (muruhq/muru#836). Checking also corrected older
 errors in I.3, I.8, II.2, II.4 and II.7. Every workshop self-tested
 against it from PyPI.
+
+On 2026-11-29 the pins moved to 0.1.0a38, which fixed what six
+muru-workshops issues waited on (#23 to #27, #29). Every workshop that
+runs `muructl run` keeps the run's data directory in its workspace
+through a captured `MURU_STATE_DIR` (muru-workshops#30 tracks moving
+it to the manifest). I.7 and I.10 list their processes with `muructl
+status --processes`, I.8 and I.10 preview with the release's secret
+and apply no routes, I.9 keeps its reports in the source, and I.1,
+II.1 and II.6 render with `--release`. II.2 and II.3 keep their
+databases in `MURU_DATA_DIR` and II.3 its `STATIC_ROOT` in
+`MURU_STATIC_DIR`, II.5 reads the hooks' lines in their fixed order,
+and II.7 shows every stalled request answered at once. Every workshop
+self-tested against it from PyPI.
 
 ### Meet Muru
 

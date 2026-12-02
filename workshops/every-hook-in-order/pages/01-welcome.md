@@ -17,10 +17,22 @@ The hooks module, `hooks.py`, a WSGI application and an ASGI one are
 already in your workspace. Nothing you do here needs you to type code.
 
 This workshop has an environment of its own with `muructl` installed, at
-release 0.1.0a33. Create it first; it takes a minute.
+release 0.1.0a38. Create it first; it takes a minute.
 
 ```{environment-create}
 :title: Create the workshop environment
+```
+
+A development run keeps a data directory for the application, outside
+the project and kept from one run to the next. This workshop keeps it
+in your workspace, under `muru/state`, so nothing is left behind in
+your home directory. The terminals take the place from
+`MURU_STATE_DIR`, which this sets.
+
+```{execute-capture}
+:id: state-in-workspace
+:capture: muru_state_dir
+echo "$PWD/muru/state"
 ```
 
 The environment is on the `PATH` of both terminals below. Check the
@@ -35,10 +47,10 @@ muructl --version
 
 ```{verify}
 :id: muructl-installed
-:label: muructl is installed
+:label: muructl is installed, with Muru's state in the workspace
 :substrate: shell
 :trigger: after:muructl-version
-muructl --version
+case "$MURU_STATE_DIR" in /*/muru/state) muructl --version ;; *) echo "MURU_STATE_DIR is not set yet. Click the action above that keeps Muru's state in the workspace."; exit 1 ;; esac
 ```
 
 ```{hint}

@@ -34,10 +34,12 @@ all.
 Where Muru fits among Python web servers, what it does while you
 develop, and how its daemon deploys releases without downtime, compared
 throughout with Apache and mod_wsgi, gunicorn, uvicorn and Granian.
-Each workshop installs Muru 0.1.0a33 into an environment of its own and
+Each workshop installs Muru 0.1.0a38 into an environment of its own and
 runs it in two terminals, with documents and the application shown
 above them. Workshops 7 to 10 run the daemon, which keeps its state
-in the workspace and its sockets in a short directory under `/tmp`.
+in the workspace and its sockets in a short directory under `/tmp`;
+the others keep what a development run keeps between runs, such as
+the application's data directory, in the workspace too.
 
 1. **Where Muru fits among Python web servers** (`where-muru-fits`, 25
    minutes). How Apache with mod_wsgi, gunicorn, uvicorn and Granian
@@ -111,8 +113,9 @@ A Flask, Django or FastAPI project taken through development under
 `muructl run` in depth: where its settings live, what each framework
 needs, the hooks around the fork, reload and HTTPS fitted to a real
 project, and what happens when a request hangs. Each workshop installs
-Muru 0.1.0a33, and the framework it teaches, into an environment of
-its own, and names the Meet Muru workshop it builds on. Workshops 2 to
+Muru 0.1.0a38, and the framework it teaches, into an environment of
+its own, keeps the run's data directory in its workspace, and names
+the Meet Muru workshop it builds on. Workshops 2 to
 4 can be taken in any order, or only the one for your framework.
 
 1. **Keep the run settings with the project** (`settings-in-the-project`,

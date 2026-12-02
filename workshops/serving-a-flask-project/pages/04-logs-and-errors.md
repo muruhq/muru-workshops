@@ -75,8 +75,8 @@ A 500 with Flask's own short page. Flask logged the traceback, which
 the terminal on the left shows tagged with the worker, and the access
 log line has no `reason=`, since Muru saw an ordinary response. The
 document's last section says how to let the exception reach Muru: the
-factory reads Flask settings from `FLASK_` variables, so the table's
-`env` can set `FLASK_PROPAGATE_EXCEPTIONS`. Stop the shop, add it, and
+factory reads Flask settings from `FLASK_` variables, so an `env`
+table in the project's table can set `FLASK_PROPAGATE_EXCEPTIONS`. Stop the shop, add it, and
 start the shop again.
 
 ```{interrupt}
@@ -84,11 +84,13 @@ start the shop again.
 :session: server
 ```
 
-```{editor-insert}
+```{file-write}
 :id: add-propagate
 :title: Set FLASK_PROPAGATE_EXCEPTIONS in the table's env
 :path: shop/pyproject.toml
-:match: SHOP_DATABASE
+:mode: append
+
+[tool.muru.env]
 FLASK_PROPAGATE_EXCEPTIONS = "true"
 ```
 

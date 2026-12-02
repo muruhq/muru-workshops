@@ -35,23 +35,6 @@ muructl daemon start --listen 127.0.0.1:{{ app_port }}
 muructl deploy greeter releases/v1
 ```
 
-Then declare the site's virtual host and route, from `routes.toml`.
-The comment at its top says why the previews on the next page need
-them.
-
-```{file-open}
-:title: Open routes.toml
-:path: routes.toml
-:area: viewer
-```
-
-```{execute}
-:id: apply-routes
-:session: client
-:wait: prompt
-muructl apply -f routes.toml
-```
-
 ```{execute}
 :id: curl-r1
 :session: client
@@ -61,7 +44,7 @@ curl -s http://127.0.0.1:{{ app_port }}/
 
 ```{verify}
 :id: r1-serving
-:label: Release r1 serves through the route
+:label: Release r1 serves
 :substrate: shell
 :trigger: after:curl-r1
 out=$(curl -sS --max-time 2 http://127.0.0.1:{{ app_port }}/); printf '%s\n' "$out" | grep 'release r1' || { printf '%s\n' "$out"; exit 1; }
@@ -71,7 +54,7 @@ out=$(curl -sS --max-time 2 http://127.0.0.1:{{ app_port }}/); printf '%s\n' "$o
 :title: If the check fails
 If `muructl daemon start` said the address was in use, change
 `app_port` from the gear button in the header of this panel and start
-it again, then deploy and apply. If it said the daemon did not answer,
+it again, then deploy. If it said the daemon did not answer,
 look at `muru/logs/daemon.log` and `muru/logs/edge.log` in your
 workspace.
 ```

@@ -47,8 +47,7 @@ muructl run accounts:application --port {{ app_port }} --dashboard 127.0.0.1:{{ 
 
 `check.py` asks `/check` about the long name and, a second later, asks
 `/health`, an innocent request that answers at once. It reports when
-both are done, `/check` in about ten seconds and `/health` some
-fifteen seconds later.
+both are done, in about ten seconds.
 
 ```{execute}
 :id: run-check
@@ -72,29 +71,25 @@ Both got `502`. In the terminal on the left:
 
 - ten seconds in, the event `worker.gil_stalled: worker 0 (pid ...):
   no thread has run Python for 10... s, past the GIL stall timeout of
-  10 s`, the line saying the worker is being replaced, `/check`'s
-  access log line, `502` with `reason=worker_stalled`, a new worker,
-  and `gave up 2 requests for the edge to answer`;
+  10 s`, the line saying the worker is being replaced, a new worker,
+  `gave up 2 requests for the edge to answer`, and the two access log
+  lines, both `502` with `reason=worker_stalled`;
 
 - each thread's stack, written by `faulthandler`, which needs no GIL,
   one of them at the `USER_NAME.match` line of `accounts.py`, then
   `replaced by pid ...`;
 
-- about fifteen seconds later, `did not stop, killing`, `/health`'s
-  access log line, `502` with `reason=worker_crashed`, and `exited
+- about fifteen seconds later, `did not stop, killing` and `exited
   after its drain grace`.
 
 `/health` was never stuck itself. It went to the same worker, whose
 four threads could not run a line of Python while the match held the
 GIL, so it shared the stuck request's fate: a stalled worker cannot
 finish anything. The host gave both requests up for the edge to
-answer at once, as `gave up 2` says, and that is what Muru intends:
-every request a stalled worker held answered `502` with
-`reason=worker_stalled` when the stall is caught. In this release the
-edge answers only the stuck one then, and `/health` waits for the old
-worker to be killed (muruhq/muru#836). A hard timeout, had one been set, would have
-replaced this worker at its length too, since a request was in flight,
-answering it `504` with `reason=hard_timeout`; the GIL stall timeout
-is the one that also catches a stall with no request at all, in a
-hook or a background thread. The fix is in the code again: the nested
+answer, as `gave up 2` says, so every request it held is answered at
+once rather than after the grace. A hard timeout, had one been set,
+would have replaced this worker at its length too, since a request was
+in flight, answering it `504` with `reason=hard_timeout`; the GIL
+stall timeout is the one that also catches a stall with no request at
+all, in a hook or a background thread. The fix is in the code again: the nested
 `+` adds nothing, and `^[a-z]+$` matches the same names in one pass.

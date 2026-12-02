@@ -7,7 +7,8 @@ title: Finish
 You have canaried two releases on the Muru daemon.
 
 - `muructl deploy --hold` started a release beside the serving one,
-  with no traffic, and a `Muru-Preview` header reached it by name.
+  with no traffic, and a `Muru-Preview` header carrying its secret
+  reached it.
 
 - `muructl rollout canary` gave the good release 10% and then 50% of
   the requests, judged it against the serving release at every step,

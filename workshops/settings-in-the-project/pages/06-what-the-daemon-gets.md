@@ -27,35 +27,38 @@ entrypoint, `threads` and `hooks` from `[tool.muru]`, `port` from
 `muru.local.toml` and `access_log` from `[tool.muru.run]`, and the
 rest are defaults. The output has the shape of the project's own
 tables, the application's settings and then a `[run]` table, and ends
-with the interpreter the run would use.
+with the interpreter the run would use and the tables it takes from the
+project as they are written, `env` and `timeouts`.
 
 The application's table is not only for `muructl run`. Deploying the
 project directory to Muru's daemon reads the same `[tool.muru]`, so
 the settings that serve it on your laptop become its release's
 settings. `muructl render` writes the release a deploy of the project
-would make, as a file in the daemon's format, and needs no daemon.
-Write it beside the project as `muru.daemon.toml`, the name a file in
-the daemon's format takes when it is kept with code.
+would make, as a file for `muructl apply`, and needs no daemon. A
+release's ID is yours to choose, such as a date or a commit, so
+`--release` names it. Write it beside the project as
+`muru.deploy.toml`, the name such a file takes when it is kept with
+code.
 
 ```{execute}
 :id: render-release
 :session: client
 :wait: prompt
-muructl render notes notes > muru.daemon.toml
+muructl render notes notes --release r1 > muru.deploy.toml
 ```
 
 ```{file-open}
-:title: Open muru.daemon.toml
-:path: muru.daemon.toml
+:title: Open muru.deploy.toml
+:path: muru.deploy.toml
 :area: viewer
 ```
 
 ```{verify}
 :id: config-written
-:label: The release is written in the daemon's format
+:label: The release is written as a file for muructl apply
 :substrate: shell
 :trigger: after:render-release
-grep '^\[app.notes.release.r1\]' muru.daemon.toml || { echo "muru.daemon.toml has no release in it. Write it with the action above."; exit 1; }
+grep '^\[app.notes.release.r1\]' muru.deploy.toml || { echo "muru.deploy.toml has no release in it. Write it with the action above."; exit 1; }
 ```
 
 Below the comments is one release, `[app.notes.release.r1]`: its
@@ -67,7 +70,7 @@ written. The `--processes 1` was for one run, so it is not here.
 Nothing of `[tool.muru.run]` or `muru.local.toml` is in it, and no
 listener. How a checkout is served on a laptop is not the daemon's
 business, and where the daemon listens is in its own configuration
-file. `muructl apply -f muru.daemon.toml` would make the daemon match
+file. `muructl apply -f muru.deploy.toml` would make the daemon match
 the file, and `muructl deploy` makes the same release from the project
 directory itself, so `[tool.muru]` is the one place the application's
 settings live.

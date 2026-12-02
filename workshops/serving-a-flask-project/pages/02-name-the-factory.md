@@ -33,9 +33,13 @@ Flask settings from the environment, opens the database pool in
 :area: viewer
 ```
 
+The factory keeps the database in Flask's instance folder, which it
+puts in `MURU_DATA_DIR`: the data directory Muru gives the
+application, kept from one run to the next and never in the project.
+
 The project's table names `shop:create_app` as the entrypoint, with
-two worker processes and the database's file in the environment, but
-does not say that `create_app` is a factory.
+two worker processes, but does not say that `create_app` is a
+factory.
 
 ```{file-open}
 :title: Open shop/pyproject.toml

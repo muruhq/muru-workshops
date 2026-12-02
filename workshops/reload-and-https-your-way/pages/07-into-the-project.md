@@ -122,13 +122,14 @@ the table chose.
 
 The daemon never reads the run table: `muructl deploy` of the project
 takes `[tool.muru]` and ignores it. `muructl render` writes the release
-a deploy would make, in the daemon's format, without needing a daemon.
+a deploy would make, as a file for `muructl apply`, without needing a
+daemon. `--release` names the release, whose ID is yours to choose.
 
 ```{execute}
 :id: render-release
 :session: client
 :wait: prompt
-muructl render menu menu
+muructl render menu menu --release r1
 ```
 
 Below the comments, the release has its source and its entrypoint and

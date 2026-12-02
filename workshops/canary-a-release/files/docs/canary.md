@@ -39,7 +39,9 @@ deployment:
   serving one and gives it no traffic.
 
 - **Preview** it: a request with the `Muru-Preview` header or the
-  `muru_preview` cookie naming it goes to it, whatever the shares are.
+  `muru_preview` cookie goes to it, whatever the shares are. Either
+  carries the release's ID and a secret the daemon keeps for it, which
+  `muructl preview` gives out, so the ID alone previews nothing.
 
 - **Canary** it: `muructl rollout canary` gives it each share in
   `--steps` in turn, holding each for `--hold`. Clients are hashed to

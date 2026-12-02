@@ -42,8 +42,9 @@ Read what it printed, from the top. The lines starting `muru.host` are
 the host: it imported `hello.py`, found the callable was a WSGI
 application, and started one worker. The lines starting `muru:` are
 `muructl` itself, saying where it serves, with how many workers and
-threads, and what development mode does differently. The lines after
-that name the development dashboard, which the next workshop explains,
+threads, where the application's data and built static files are kept
+(under `muru/state` in your workspace here), and what development mode
+does differently. The lines after that name the development dashboard, which the next workshop explains,
 the run's process id and admin socket, the directory `muructl`'s own
 commands reach this run from, and the directory the run watches so a
 saved change starts a new release, which workshop 3 shows.

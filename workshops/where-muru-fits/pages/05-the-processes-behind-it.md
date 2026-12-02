@@ -17,8 +17,8 @@ own. Run it in the terminal on the right.
 muructl status --processes
 ```
 
-The first line is the edge's figures over the last second. Below it
-are four processes. `run` is `muructl run` itself, the edge and the
+The lines at the top are the edge's figures over the last second.
+Below them are four processes. `run` is `muructl run` itself, the edge and the
 controller, in Rust, with the port it serves. `host` is a Python
 process that imported `hello.py`, with the release it belongs to,
 `r1`. Under it, `relay` is the host's log relay, in Rust too, which

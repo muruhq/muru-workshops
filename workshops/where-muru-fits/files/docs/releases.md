@@ -46,6 +46,6 @@ server, and a release can even run a different version of Python from
 the one before it.
 
 `muructl render` takes the settings a development run takes and writes
-the release they describe as the configuration the daemon reads, which
-is the path from one to the other. The workshops after this one cover the daemon, releases and
+the release they describe as a file for `muructl apply`, which is the
+path from one to the other. The workshops after this one cover the daemon, releases and
 traffic in turn.

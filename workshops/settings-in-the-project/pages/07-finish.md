@@ -26,7 +26,7 @@ You have moved a project's server settings into the project.
 
 - `--print-config` prints the settings a run would use and where each
   came from. `muructl render` writes the release a deploy would make,
-  in the daemon's format, from `[tool.muru]` alone, with nothing of
-  the run table, which the daemon never reads.
+  as a file for `muructl apply`, from `[tool.muru]` alone, with
+  nothing of the run table, which the daemon never reads.
 
 Click Finish below for where to go next.

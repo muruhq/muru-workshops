@@ -31,6 +31,9 @@ variables:
     type: number
     default: 8081
     description: Port muructl run serves its dashboard on; change it if that port is taken
+  - name: muru_state_dir
+    type: path
+    description: Where muructl run keeps the project's data, muru/state in the workspace as an absolute path, which the welcome page sets
 instructions: { side: right, width: 0.3 }
 layout: tour
 layouts:

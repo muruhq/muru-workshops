@@ -8,7 +8,7 @@ other path is the application's own 404.
 import json
 import os
 
-REPORTS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "reports")
+REPORTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "reports")
 
 
 def catalogue(start_response):

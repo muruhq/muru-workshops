@@ -5,31 +5,38 @@ requires: [quiz:daemon-stop, verify:daemon-stopped]
 
 # The processes
 
-`show_processes.py` in your workspace finds the daemon serving port
-{{ app_port }} and lists every process below it.
+`muructl status --processes` asks the daemon for every process below
+it and lists them as a tree, saying what each one is for. Run it in
+the terminal on the right.
 
 ```{execute}
 :id: show-processes
 :session: client
 :wait: prompt
-python show_processes.py {{ app_port }}
+muructl status --processes
 ```
 
-Under the daemon:
+The first line says where the daemon keeps its state, `muru/state` in
+your workspace, and the edge's figures follow. Then each process, by
+its `ROLE` and `WHAT` it does:
 
-- **The edge**, a process of its own, holds the listening socket and
-  every client's connection.
+- **`daemon`**, the `user daemon`, decides what runs and tells the
+  edge where to send requests, but no request passes through it.
 
-- **Each release has a host** that imported its code and forked its
-  workers. `r1`, serving, has its two workers; `r2`, retained, has its
-  host and one worker, kept warm.
+- **`edge`**, a process of its own, is `listening on` port
+  {{ app_port }}: it holds the listening socket and every client's
+  connection.
 
-- **Each release has a log relay** beside its host, which writes what
-  the host and the workers print to the release's log, so a log that
-  cannot keep up never holds up a request.
+- **Each release has a `host`** that imported its code and forked its
+  workers. `greeter@r1 serving` has its two workers; `greeter@r2
+  retained` has its host and one worker, kept warm.
 
-- **The daemon** decides what runs and tells the edge where to send
-  requests, but no request passes through it.
+- **Each release has a `relay`** beside its host, the log relay, which
+  writes what the host and the workers print to the release's log, so
+  a log that cannot keep up never holds up a request.
+
+The table is cut to the terminal's width: a long `WHAT` ends with an
+ellipsis, and the last line names any column left out to fit.
 
 ```{quiz}
 :id: daemon-stop

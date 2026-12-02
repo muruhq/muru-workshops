@@ -32,14 +32,28 @@ processes.
 :area: viewer
 ```
 
+The project's settings keep its SQLite database in `MURU_DATA_DIR`,
+the data directory Muru gives the application, kept from one run to
+the next and never in the project.
+
+```{file-open}
+:title: Open mysite/mysite/settings.py
+:path: mysite/mysite/settings.py
+:area: viewer
+:line: 19
+```
+
 The `catalog` app's migrations create a table of products and add
-three. Run them, as you would for any new checkout of a project.
+three. Run them, as you would for any new checkout of a project,
+through `muructl exec` in the project's directory: it runs the
+command with what a development run of the project gives the
+application, the data directory among them.
 
 ```{execute}
 :id: migrate
 :session: client
 :wait: prompt
-python mysite/manage.py migrate
+(cd mysite && muructl exec -- python manage.py migrate)
 ```
 
 Now start the site in the terminal on the left. A development run

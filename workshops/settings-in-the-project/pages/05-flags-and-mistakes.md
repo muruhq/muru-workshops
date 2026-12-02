@@ -61,7 +61,7 @@ muructl run notes --port {{ app_port }} --dashboard 127.0.0.1:{{ dashboard_port 
 
 Nothing starts. The error points at the line, says ``unknown field
 `thread` ``, and lists every key the table takes, from `entrypoint` to
-`commands`. A key the table does not know is never ignored, so a
+`services`. A key the table does not know is never ignored, so a
 setting cannot silently fail to apply. Put it right and start the
 project again.
 

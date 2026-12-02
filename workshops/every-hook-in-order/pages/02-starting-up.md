@@ -56,8 +56,10 @@ Read the `hook` lines from the top:
 
 - `on_load` and `pre_fork` in the host, tagged `muru.host[N].stdout:`
   with the host's process id, as the host's own lines are tagged
-  `muru.host[N]:`. They ran once, after the import and before the
-  fork.
+  `muru.host[N]:`. They ran once, after the import, which the host's
+  `preloaded` line above them timed, and before the fork. After each,
+  the host says how long the hook took, as in `on_load hook ran in 0
+  ms`.
 
 - `post_fork` then `on_ready` in each worker, tagged
   `muru.worker[0].stdout:` and `muru.worker[1].stdout:`, each with its

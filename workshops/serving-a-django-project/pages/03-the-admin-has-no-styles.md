@@ -91,7 +91,9 @@ The admin is styled, and the stylesheets are `200` in the access log,
 each with a `worker=`: a Django view in a worker read the file and
 sent it. That is fine while you develop, and `staticfiles_urlpatterns()`
 adds nothing once `DEBUG` is off. In production, `collectstatic`
-gathers the files into `STATIC_ROOT`, and a `[[tool.muru.static]]`
-entry in the project naming that directory under `/static/` has the
-edge serve them without a worker, under `muructl run` and the daemon
-alike, as Muru's Django tutorial shows.
+gathers the files into `STATIC_ROOT`, which the settings take from
+`MURU_STATIC_DIR`, each release's own directory for built static
+files. A `[[tool.muru.static]]` entry for `/static/` with `dir =
+"static:"` has the edge serve that directory without a worker, and a
+`collectstatic` command marked `before_fork` fills it for each release
+before its workers start, as Muru's Django tutorial shows.

@@ -18,14 +18,15 @@ which shows what Muru does instead when it runs as a daemon.
 
 The settings of a development run carry over to the daemon. `muructl
 render` takes the same settings as the run and writes the release they
-describe in the configuration the daemon reads, without needing a
-daemon.
+describe as a file for `muructl apply`, without needing a daemon. A
+release's ID is yours to choose, such as a date or a commit, so
+`--release` names it.
 
 ```{execute}
 :id: render-release
 :session: client
 :wait: prompt
-muructl render hello . --entrypoint hello:application --processes 3 --threads 2
+muructl render hello . --entrypoint hello:application --processes 3 --threads 2 --release r1
 ```
 
 Below the comments, the `[app.hello.release.r1]` table is the

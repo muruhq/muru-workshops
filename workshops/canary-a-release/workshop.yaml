@@ -50,9 +50,9 @@ layouts:
 gating: soft
 finish: |
   You have canaried two releases on the Muru daemon. A held release
-  took no traffic until you previewed it by name. The rollout gave the
-  good one 10% and then 50% of the requests and promoted it when its
-  gates passed, and took the bad one out on its own at 10%, as soon as
+  took no traffic until you previewed it with its secret. The rollout
+  gave the good one 10% and then 50% of the requests and promoted it
+  when its gates passed, and took the bad one out on its own at 10%, as soon as
   its error rate was over the limit and worse than the baseline's.
 
   Next is **What you would have put nginx in front for**, which looks

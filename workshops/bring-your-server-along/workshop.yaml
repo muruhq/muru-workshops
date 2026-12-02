@@ -16,7 +16,6 @@ capabilities:
 requires:
   tools:
     - { name: curl }
-    - { name: ps }
 env:
   PAGER: cat
   PYTHONUNBUFFERED: "1"

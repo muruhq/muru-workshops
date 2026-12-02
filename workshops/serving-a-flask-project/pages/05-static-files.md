@@ -58,7 +58,9 @@ dir = "shop/static"
 muructl run shop --port {{ app_port }} --dashboard 127.0.0.1:{{ dashboard_port }}
 ```
 
-The startup lines include `muru: static /static/ from shop/shop/static`.
+The startup lines include `muru: static /static/ from shop/shop/static`,
+below the `muru: static` line that names the run's own directory for
+built static files.
 Open the shop once more, and look at the stylesheet's access log line.
 
 ```{url-open}

@@ -86,8 +86,9 @@ muructl debug stacks checkout
 out=$(muructl debug stacks checkout 2>&1); printf '%s\n' "$out" | grep -q 'breakpoint(' && printf '%s\n' "$out" | grep -o 'serving GET /checkout[^ ]* for [0-9.]* s' || { printf '%s\n' "${out:-Nothing answers on port {{ app_port }}.}" | tail -n 5; exit 1; }
 ```
 
-The stack ends at the `breakpoint()` line of `checkout.py`, under the
-request it is serving and how long it has waited. The command found
+The request's thread is at the `breakpoint()` line of `checkout.py`,
+where Muru's hook waits below it, under the request it is serving and
+how long it has waited. The command found
 the run without being told where it is: `muructl run` has an admin
 socket of its own, named in its startup lines, and a command run from
 the project's directory uses it.

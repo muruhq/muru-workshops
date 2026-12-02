@@ -8,6 +8,3 @@ dependencies = ["flask"]
 [tool.muru]
 entrypoint = "shop:create_app"
 processes = 2
-
-[tool.muru.env]
-SHOP_DATABASE = "shop.db"
