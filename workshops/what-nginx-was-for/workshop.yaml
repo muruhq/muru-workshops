@@ -61,10 +61,10 @@ finish: |
   existing gunicorn command under the daemon and moves its traffic to
   Muru's workers a step at a time.
 
-  Muru's guides to [static files](https://muru.readthedocs.io/en/latest/howto/static-files.html),
-  [compression](https://muru.readthedocs.io/en/latest/howto/compression.html),
-  [file hints](https://muru.readthedocs.io/en/latest/howto/file-hints.html) and
-  [error pages](https://muru.readthedocs.io/en/latest/howto/error-pages.html)
+  Muru's guides to [static files](https://docs.muruhq.dev/en/latest/howto/static-files.html),
+  [compression](https://docs.muruhq.dev/en/latest/howto/compression.html),
+  [file hints](https://docs.muruhq.dev/en/latest/howto/file-hints.html) and
+  [error pages](https://docs.muruhq.dev/en/latest/howto/error-pages.html)
   cover every setting.
 pages:
   - pages/01-welcome.md

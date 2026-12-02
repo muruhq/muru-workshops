@@ -65,8 +65,8 @@ finish: |
 
   Next is **A Flask project under muructl run**.
 
-  Muru's [first application tutorial](https://muru.readthedocs.io/en/latest/tutorials/first-wsgi-app.html)
-  and its [daemon guide](https://muru.readthedocs.io/en/latest/howto/daemon.html)
+  Muru's [first application tutorial](https://docs.muruhq.dev/en/latest/tutorials/first-wsgi-app.html)
+  and its [daemon guide](https://docs.muruhq.dev/en/latest/howto/daemon.html)
   show where the table goes from here.
 pages:
   - pages/01-welcome.md

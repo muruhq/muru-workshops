@@ -1,2 +1,2 @@
-muructl==0.1.0a38
+muructl==0.1.0a39
 fastapi==0.162.0

@@ -28,7 +28,7 @@ muructl release list orders
 
 `r1` is gunicorn and serves; `r2` is two Muru workers of four threads,
 held. Everyone still gets gunicorn. A preview of `r2` gets Muru, which
-names itself `muru/0.1.0a38`. The `Muru-Preview` header carries the
+names itself `muru/0.1.0a39`. The `Muru-Preview` header carries the
 release's ID and a secret the daemon keeps for it, which `muructl
 preview orders@r2 --header` prints.
 

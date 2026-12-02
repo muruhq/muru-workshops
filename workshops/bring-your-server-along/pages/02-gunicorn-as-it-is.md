@@ -38,15 +38,15 @@ muructl daemon start --listen 127.0.0.1:{{ app_port }}
 ```
 
 Now deploy the application with that same gunicorn command, after
-`--`, with `{bind}` where the address went. `--server gunicorn` names
-the profile, which tells Muru how gunicorn binds and how it is
-stopped.
+`--`, with `${server:bind}` where the address went. `--server
+gunicorn` names the profile, which tells Muru how gunicorn binds and
+how it is stopped.
 
 ```{execute}
 :id: deploy-gunicorn
 :session: client
 :wait: prompt
-muructl deploy orders orders --server gunicorn -- gunicorn --workers 2 --bind '{bind}' orders:application
+muructl deploy orders orders --server gunicorn -- gunicorn --workers 2 --bind '${server:bind}' orders:application
 ```
 
 The daemon started gunicorn on a Unix socket of its own, waited until

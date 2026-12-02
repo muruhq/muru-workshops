@@ -59,8 +59,8 @@ finish: |
 
   Next is **Stop a request at a breakpoint**.
 
-  Muru's [timeouts guide](https://muru.readthedocs.io/en/latest/howto/timeouts.html)
-  and [logging guide](https://muru.readthedocs.io/en/latest/howto/logging.html)
+  Muru's [timeouts guide](https://docs.muruhq.dev/en/latest/howto/timeouts.html)
+  and [logging guide](https://docs.muruhq.dev/en/latest/howto/logging.html)
   cover every timeout and access log option.
 pages:
   - pages/01-welcome.md

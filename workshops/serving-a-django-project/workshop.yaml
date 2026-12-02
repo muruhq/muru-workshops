@@ -63,8 +63,8 @@ finish: |
 
   Next is **FastAPI and Starlette on the event loop**.
 
-  Muru's [Flask and Django guide](https://muru.readthedocs.io/en/latest/howto/flask-and-django.html)
-  and [static files guide](https://muru.readthedocs.io/en/latest/howto/static-files.html)
+  Muru's [Flask and Django guide](https://docs.muruhq.dev/en/latest/howto/flask-and-django.html)
+  and [static files guide](https://docs.muruhq.dev/en/latest/howto/static-files.html)
   cover the rest.
 pages:
   - pages/01-welcome.md

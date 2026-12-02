@@ -59,7 +59,7 @@ finish: |
   Next is **WSGI and ASGI from one server**, which serves both kinds of
   application under one `muructl run`.
 
-  Muru's [process models](https://muru.readthedocs.io/en/latest/explanation/process-models.html)
+  Muru's [process models](https://docs.muruhq.dev/en/latest/how-it-works/process-models.html)
   page covers the threads, the event loop for ASGI, worker groups and
   free-threaded Python.
 pages:

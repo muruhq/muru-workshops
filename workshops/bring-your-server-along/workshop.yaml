@@ -66,9 +66,9 @@ finish: |
   To use Muru for your own applications, install the command with
   `uv tool install muructl` and serve them with `muructl run`; muructl
   supplies the runtime library itself. Muru's
-  [managed servers guide](https://muru.readthedocs.io/en/latest/howto/managed-servers.html)
+  [managed servers guide](https://docs.muruhq.dev/en/latest/howto/managed-servers.html)
   covers every profile and setting, and the
-  [documentation](https://muru.readthedocs.io/) the rest.
+  [documentation](https://docs.muruhq.dev/) the rest.
 pages:
   - pages/01-welcome.md
   - pages/02-gunicorn-as-it-is.md

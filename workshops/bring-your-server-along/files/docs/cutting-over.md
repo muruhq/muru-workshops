@@ -19,13 +19,13 @@ flowchart LR
 
 The Muru daemon can run a release that is not Muru's own workers but
 an ordinary HTTP server, with `kind = 'http'`. You give it the command
-you deploy with today, with `{bind}` where the address goes, and a
-profile that says how that server binds and stops: `gunicorn`,
+you deploy with today, with `${server:bind}` where the address goes,
+and a profile that says how that server binds and stops: `gunicorn`,
 `uvicorn`, `granian`, `mod_wsgi-express` or `generic`.
 
 ```console
 muructl deploy orders orders --server gunicorn -- \
-    gunicorn --workers 2 --bind '{bind}' orders:application
+    gunicorn --workers 2 --bind '${server:bind}' orders:application
 ```
 
 The daemon starts the command with an address of its own, a Unix

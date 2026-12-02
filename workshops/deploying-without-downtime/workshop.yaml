@@ -59,7 +59,7 @@ finish: |
   Next is **Canary a release and let it roll back**, which gives a new
   release a share of the traffic at a time and judges it as it goes.
 
-  Muru's [daemon guide](https://muru.readthedocs.io/en/latest/howto/daemon.html)
+  Muru's [daemon guide](https://docs.muruhq.dev/en/latest/howto/daemon.html)
   covers releases, retention, applying files, and stopping and
   upgrading the daemon without interrupting traffic.
 pages:

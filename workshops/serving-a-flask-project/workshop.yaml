@@ -62,9 +62,9 @@ finish: |
 
   Next is **A Django project under muructl run**.
 
-  Muru's [Flask and Django guide](https://muru.readthedocs.io/en/latest/howto/flask-and-django.html)
-  and its [logging guide](https://muru.readthedocs.io/en/latest/howto/logging.html)
-  cover the rest, and its [static files guide](https://muru.readthedocs.io/en/latest/howto/static-files.html)
+  Muru's [Flask and Django guide](https://docs.muruhq.dev/en/latest/howto/flask-and-django.html)
+  and its [logging guide](https://docs.muruhq.dev/en/latest/howto/logging.html)
+  cover the rest, and its [static files guide](https://docs.muruhq.dev/en/latest/howto/static-files.html)
   the entry's cache, index and fallback settings.
 pages:
   - pages/01-welcome.md

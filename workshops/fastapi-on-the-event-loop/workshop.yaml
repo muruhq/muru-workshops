@@ -58,9 +58,9 @@ finish: |
 
   Next is **Hooks from load to exit**.
 
-  Muru's [ASGI guide](https://muru.readthedocs.io/en/latest/howto/asgi.html),
-  [Starlette and FastAPI guide](https://muru.readthedocs.io/en/latest/howto/starlette-and-fastapi.html)
-  and [timeouts guide](https://muru.readthedocs.io/en/latest/howto/timeouts.html)
+  Muru's [ASGI guide](https://docs.muruhq.dev/en/latest/howto/asgi.html),
+  [Starlette and FastAPI guide](https://docs.muruhq.dev/en/latest/howto/starlette-and-fastapi.html)
+  and [timeouts guide](https://docs.muruhq.dev/en/latest/howto/timeouts.html)
   cover the rest.
 pages:
   - pages/01-welcome.md

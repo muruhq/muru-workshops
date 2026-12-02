@@ -63,10 +63,10 @@ finish: |
   what `muructl run` reports while you develop: the access log, error
   pages for browsers and for API clients, and the dashboard.
 
-  Muru's [architecture](https://muru.readthedocs.io/en/latest/explanation/architecture.html)
-  page describes the three kinds of process and the path a request
-  takes, and the
-  [tutorial](https://muru.readthedocs.io/en/latest/tutorials/first-wsgi-app.html)
+  Muru's [introduction to how it works](https://docs.muruhq.dev/en/latest/how-it-works/index.html)
+  describes the three kinds of process and the path a request takes,
+  and the
+  [tutorial](https://docs.muruhq.dev/en/latest/tutorials/first-wsgi-app.html)
   covers `muructl run` from the start.
 pages:
   - pages/01-welcome.md

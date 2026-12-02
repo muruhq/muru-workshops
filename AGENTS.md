@@ -96,14 +96,14 @@ Its user documentation (`docs/tutorials`, `docs/explanation`,
 describe intended design, which may not be built yet: read them for
 intent, never as evidence of what a release does. The source under
 `crates/` and `packages/` settles any question the docs leave open.
-The same documentation is published at https://muru.readthedocs.io,
+The same documentation is published at https://docs.muruhq.dev,
 which follows Muru's development branch rather than the release.
 
 Muru is not installed in this project's environment. To try something
 against the release the workshops teach, make a scratch environment
 outside the repository and install the pinned version into it, for
 example `uv venv /tmp/m && uv pip install --python /tmp/m/bin/python
-muructl==0.1.0a38`, then run `muructl` from it with `VIRTUAL_ENV` set.
+muructl==0.1.0a39`, then run `muructl` from it with `VIRTUAL_ENV` set.
 muructl supplies the `muru` runtime library itself, fetching it once
 into its cache. Use loopback ports that nothing else uses, and stop
 every server you start by its own process id, never with a pattern
@@ -141,7 +141,7 @@ servers and run terminals, which JupyterLite cannot.
 
 - Each workshop declares an `environment` with a `requirements.txt`
   pinning `muructl` to the release in `reference/muru`, written the
-  PyPI way (`0.1.0a38`), plus anything else it needs, such as a
+  PyPI way (`0.1.0a39`), plus anything else it needs, such as a
   framework. `muru`, the runtime library, is not in it: muructl puts
   the copy matching its own version on the application's path,
   unpacked once into its user cache (`~/.cache/muru` on Linux), or
@@ -183,12 +183,13 @@ servers and run terminals, which JupyterLite cannot.
   runs, the application's data and static directories and the run's
   pid file, in the workspace too, under `muru/state`. Muru puts them
   in the user state directory otherwise, and they outlive the run.
-  `MURU_STATE_DIR` moves them, but `muructl run` takes only an
-  absolute path (muruhq/muru#1026), and a manifest's `env` is fixed
-  text, so the manifest declares a variable `muru_state_dir`, exported
-  as `MURU_STATE_DIR`, and the welcome page fills it with an
-  `execute-capture` of `echo "$PWD/muru/state"` before the version
-  check, which fails until it is set.
+  `MURU_STATE_DIR` moves them, but a relative one is taken from the
+  directory each command runs in, so a command run from the project's
+  directory, such as `muructl exec`, would find another one. A
+  manifest's `env` is fixed text, so the manifest declares a variable
+  `muru_state_dir`, exported as `MURU_STATE_DIR`, and the welcome page
+  fills it with an `execute-capture` of `echo "$PWD/muru/state"`
+  before the version check, which fails until it is set.
 
 - A server binds `127.0.0.1` on a port from a variable (`app_port`
   8080, `https_port` 8443, `dashboard_port` 8081), with a hint on how to

@@ -59,7 +59,7 @@ finish: |
 
   Next is **Reload and HTTPS beyond the defaults**.
 
-  Muru's [preload and fork safety explanation](https://muru.readthedocs.io/en/latest/explanation/preload.html)
+  Muru's [preload and fork safety explanation](https://docs.muruhq.dev/en/latest/how-it-works/preload.html)
   describes the hooks and the import check together.
 pages:
   - pages/01-welcome.md

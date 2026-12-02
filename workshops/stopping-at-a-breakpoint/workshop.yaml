@@ -61,7 +61,7 @@ finish: |
   as a service, with the daemon, releases and traffic, start with
   **Deploy without dropping a request** in Meet Muru.
 
-  Muru's [debugging guide](https://muru.readthedocs.io/en/latest/howto/debugging.html)
+  Muru's [debugging guide](https://docs.muruhq.dev/en/latest/howto/debugging.html)
   covers attaching from an IDE with `--dap`, and the stacks, profiles
   and memory of running workers.
 pages:

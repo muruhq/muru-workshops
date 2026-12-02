@@ -59,9 +59,9 @@ finish: |
   at what the edge does that a proxy in front of an application server
   usually does.
 
-  Muru's [rollouts guide](https://muru.readthedocs.io/en/latest/howto/rollouts.html)
+  Muru's [rollouts guide](https://docs.muruhq.dev/en/latest/howto/rollouts.html)
   covers every gate and the commands that control a rollout, and the
-  [traffic guide](https://muru.readthedocs.io/en/latest/howto/traffic.html)
+  [traffic guide](https://docs.muruhq.dev/en/latest/howto/traffic.html)
   the splits, sticky clients and previews they are built on.
 pages:
   - pages/01-welcome.md

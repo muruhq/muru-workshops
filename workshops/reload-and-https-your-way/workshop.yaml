@@ -68,7 +68,7 @@ finish: |
 
   Next is **When a request hangs**.
 
-  Muru's [HTTPS guide](https://muru.readthedocs.io/en/latest/howto/https.html)
+  Muru's [HTTPS guide](https://docs.muruhq.dev/en/latest/howto/https.html)
   covers certificates and ports in more detail.
 pages:
   - pages/01-welcome.md

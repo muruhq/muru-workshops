@@ -61,10 +61,10 @@ finish: |
   Next is **Reload, HTTPS and HTTP/2 on your laptop**, which looks at
   how close to production a development run can get.
 
-  Muru's [logging guide](https://muru.readthedocs.io/en/latest/howto/logging.html)
-  and [dashboard guide](https://muru.readthedocs.io/en/latest/howto/dashboard.html)
+  Muru's [logging guide](https://docs.muruhq.dev/en/latest/howto/logging.html)
+  and [dashboard guide](https://docs.muruhq.dev/en/latest/howto/dashboard.html)
   cover the options, and the
-  [error reference](https://muru.readthedocs.io/en/latest/reference/errors.html)
+  [error reference](https://docs.muruhq.dev/en/latest/reference/errors.html)
   lists every reason the edge can give.
 pages:
   - pages/01-welcome.md

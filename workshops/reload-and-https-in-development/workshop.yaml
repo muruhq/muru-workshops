@@ -66,7 +66,7 @@ finish: |
   Next is **Import once, fork safely**, which looks at what Muru checks
   before it forks workers from a preloaded application.
 
-  Muru's [HTTPS guide](https://muru.readthedocs.io/en/latest/howto/https.html)
+  Muru's [HTTPS guide](https://docs.muruhq.dev/en/latest/howto/https.html)
   covers trusted certificates with mkcert, extra host names and
   `--https-only`.
 pages:

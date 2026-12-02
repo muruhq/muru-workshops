@@ -62,7 +62,7 @@ finish: |
   Next is **Processes, threads and the GIL**, which looks at how many
   workers and threads an application should have, and why.
 
-  Muru's [preload and fork safety](https://muru.readthedocs.io/en/latest/explanation/preload.html)
+  Muru's [preload and fork safety](https://docs.muruhq.dev/en/latest/how-it-works/preload.html)
   page covers the check, the three modes and every hook.
 pages:
   - pages/01-welcome.md

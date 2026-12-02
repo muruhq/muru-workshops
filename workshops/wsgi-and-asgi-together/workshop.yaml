@@ -61,11 +61,11 @@ finish: |
   Next is **Deploy without dropping a request**, which moves from
   `muructl run` to the daemon.
 
-  Muru's [mounts guide](https://muru.readthedocs.io/en/latest/howto/mounts.html)
+  Muru's [mounts guide](https://docs.muruhq.dev/en/latest/howto/mounts.html)
   covers threads of a mount's own and internal mounts, and the
-  [Starlette and FastAPI guide](https://muru.readthedocs.io/en/latest/howto/starlette-and-fastapi.html)
+  [Starlette and FastAPI guide](https://docs.muruhq.dev/en/latest/howto/starlette-and-fastapi.html)
   the settings that matter for ASGI, and the
-  [ASGI guide](https://muru.readthedocs.io/en/latest/howto/asgi.html)
+  [ASGI guide](https://docs.muruhq.dev/en/latest/howto/asgi.html)
   how WebSockets are logged, counted and closed.
 pages:
   - pages/01-welcome.md
