@@ -18,7 +18,10 @@ instead.
 ```
 
 Start the daemon in the terminal on the right. It starts in the
-background, so the terminal comes back once it answers.
+background, so the terminal comes back once it answers. `--listen`
+names the address it serves on, so you can move it; the daemon's own
+default is port 9080, apart from the 8080 of `muructl run`, so a
+development run and the daemon can be up at once.
 
 ```{execute}
 :id: start-daemon

@@ -30,7 +30,7 @@ environment:
 variables:
   - name: app_port
     type: number
-    default: 8080
+    default: 9080
     description: Port the daemon serves on; change it if that port is taken
   - name: muru_run_dir
     type: path

@@ -18,20 +18,23 @@ muructl run app:application --chdir menu --port {{ app_port }} --dashboard 127.0
 ```
 
 The certificate line says `self-signed certificate for localhost,
-127.0.0.1, ::1, menu.test (created, .../dev.pem)`, kept in the
-workspace's `muru-cache` directory. The
-workshop sets `CAROOT` to a directory with no mkcert CA in it, so the
-certificate is self-signed on every machine.
+127.0.0.1, ::1, menu.test, app.localhost, *.app.localhost (created,
+.../muru/state/certs/localhost.pem)`: the extra name beside the
+application's own, in Muru's certificate store, which this workshop
+keeps in the workspace's `muru/state`. The workshop sets `CAROOT` to a
+directory with no mkcert CA in it, so the certificate is self-signed
+on every machine.
 
-There is no hosts file entry for `menu.test` here, so curl is told
-where it is with `--resolve`, and to trust the certificate with
-`--cacert`.
+The run now says it `is at https://menu.test:{{ https_port }}/`, the
+first `--host` name. There is no hosts file entry for `menu.test`
+here, so curl is told where it is with `--resolve`, and to trust the
+certificate with `--cacert`.
 
 ```{execute}
 :id: ask-menu-test
 :session: client
 :wait: prompt
-curl -s --cacert muru-cache/certs/dev.pem --resolve menu.test:{{ https_port }}:127.0.0.1 https://menu.test:{{ https_port }}/
+curl -s --cacert muru/state/certs/localhost.pem --resolve menu.test:{{ https_port }}:127.0.0.1 https://menu.test:{{ https_port }}/
 ```
 
 ```{verify}
@@ -39,7 +42,7 @@ curl -s --cacert muru-cache/certs/dev.pem --resolve menu.test:{{ https_port }}:1
 :label: The certificate is good for menu.test
 :substrate: shell
 :trigger: after:ask-menu-test
-out=$(curl -sS --max-time 2 --cacert muru-cache/certs/dev.pem --resolve menu.test:{{ https_port }}:127.0.0.1 https://menu.test:{{ https_port }}/ 2>&1); printf '%s\n' "$out" | grep -o 'over https with HTTP/2.0' || { printf '%s\n' "$out"; exit 1; }
+out=$(curl -sS --max-time 2 --cacert muru/state/certs/localhost.pem --resolve menu.test:{{ https_port }}:127.0.0.1 https://menu.test:{{ https_port }}/ 2>&1); printf '%s\n' "$out" | grep -o 'over https with HTTP/2.0' || { printf '%s\n' "$out"; exit 1; }
 ```
 
 ```{hint}

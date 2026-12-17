@@ -50,11 +50,16 @@ The page refreshes every two seconds. Look for:
 - the two workers, each with its busy threads of its four in the
   Threads column, since a WSGI request holds a thread;
 
-- the charts of requests, errors and latency over time;
+- the charts of requests, errors and latency over time, and "Where
+  the time went", which splits each request's time into phases, from
+  the edge to your code and back, with the `Muru`, `Queued` and
+  `Delayed` tiles saying how much of it was Muru's own, waiting for a
+  worker, and waiting inside one before your code was called;
 
-- the recent requests and the recent output, the same lines the
-  terminal shows, which `--access-log errors` only thinned out in the
-  terminal: the dashboard still has every request.
+- the recent requests, each with a bar of its phases, and the recent
+  output, the same lines the terminal shows, which `--access-log
+  errors` only thinned out in the terminal: the dashboard still has
+  every request.
 
 gunicorn and uvicorn have nothing like it. The same figures are at
 `/metrics` on the dashboard's address, in the Prometheus format, for a

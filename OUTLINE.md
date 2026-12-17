@@ -43,8 +43,8 @@ Everything the workshops say about Muru comes from its documentation,
 its source and the installed release, never from memory.
 
 - `reference/muru` is a git submodule of the Muru repository at the
-  tag of the release the workshops teach, `v0.1.0-alpha.39` (published
-  on PyPI as 0.1.0a39). The user documentation under `docs/tutorials`,
+  tag of the release the workshops teach, `v0.1.0-alpha.48` (published
+  on PyPI as 0.1.0a48). The user documentation under `docs/tutorials`,
   `docs/explanation` and `docs/howto` is authoritative for released
   behaviour. `CHANGELOG.md` says which release added what, which is how
   to tell whether a feature is released. The design specification
@@ -352,7 +352,7 @@ for `muructl apply`, and stops the server.
   `docs/serving-python.md`, `docs/muru-processes.md` and
   `docs/releases.md`.
 
-- Requires: `muructl==0.1.0a39`; `curl`.
+- Requires: `muructl==0.1.0a48`; `curl`.
 
 - Source: `docs/explanation/architecture.md`,
   `docs/tutorials/first-wsgi-app.md`, `docs/howto/daemon.md`, and the
@@ -392,7 +392,7 @@ one), sends five rounds, describes what it shows, and stops the shop.
 - Format: two terminals and files, viewer area. Ships `shop.py`,
   `send_requests.py` and `docs/where-output-goes.md`.
 
-- Requires: `muructl==0.1.0a39`, `flask==3.1.3`;
+- Requires: `muructl==0.1.0a48`, `flask==3.1.3`;
   `curl`. Variables `app_port` (8080) and `dashboard_port` (8081).
 
 - Source: `docs/tutorials/first-wsgi-app.md`, `docs/howto/logging.md`,
@@ -427,16 +427,17 @@ greeting, then puts the colon back and shows release r4. Page 5
 restarts with `--https --https-port {{ https_port }}`, reads the
 self-signed certificate line, curls over HTTP (`http`, HTTP/1.1),
 quizzes which protocol arrives over HTTPS (HTTP/2.0), curls with
-`--cacert muru-cache/certs/dev.pem`, greps curl's verbose output for
-ALPN, explains why the pane cannot show it, and stops the server. The
-manifest sets `MURU_CACHE_DIR` to `muru-cache` and `CAROOT` to a
-missing directory under it, so the certificate stays in the workspace
-and is self-signed on every machine.
+`--cacert muru/state/certs/localhost.pem`, greps curl's verbose output
+for ALPN, explains why the pane cannot show it, and stops the server.
+The certificate is the entry `localhost` of Muru's certificate store,
+in the state directory the welcome page puts in the workspace, and
+the manifest sets `CAROOT` to a missing directory, `muru/no-mkcert`,
+so it is self-signed on every machine.
 
 - Format: two terminals and files, viewer area. Ships `greeting.py`,
   `watch.py` and `docs/reloading.md`.
 
-- Requires: `muructl==0.1.0a39`; `curl`. Variables
+- Requires: `muructl==0.1.0a48`; `curl`. Variables
   `app_port` (8080), `dashboard_port` (8081) and `https_port` (8443).
 
 - Source: `docs/tutorials/first-wsgi-app.md`, `docs/howto/https.md`,
@@ -479,7 +480,7 @@ and stops the server.
   `catalog.py`, `hooks.py`, `fork_demo.py` and
   `docs/preload-and-fork.md`.
 
-- Requires: `muructl==0.1.0a39`; `curl`.
+- Requires: `muructl==0.1.0a48`; `curl`.
 
 - Source: `docs/explanation/preload.md`, `muructl run --help`,
   gunicorn's `preload_app` setting, uvicorn's `_subprocess.py`.
@@ -513,7 +514,7 @@ Binder has no free-threaded interpreter.
 - Format: two terminals and files, viewer area. Ships `work.py`,
   `load.py` and `docs/processes-and-threads.md`.
 
-- Requires: `muructl==0.1.0a39`; `curl`.
+- Requires: `muructl==0.1.0a48`; `curl`.
 
 - Source: `docs/explanation/process-models.md`, gunicorn's design
   documentation, Granian's README, mod_wsgi's `WSGIDaemonProcess`
@@ -558,7 +559,7 @@ closes it with `by=edge code=1001` at once.
   `docs/two-interfaces.md`. Variables `app_port` (8080) and
   `dashboard_port` (8081).
 
-- Requires: `muructl==0.1.0a39`, `flask==3.1.3`,
+- Requires: `muructl==0.1.0a48`, `flask==3.1.3`,
   `fastapi==0.162.0`, `websockets==17.3`; `curl`.
 
 - Source: `docs/howto/mounts.md`, `docs/howto/starlette-and-fastapi.md`,
@@ -595,8 +596,8 @@ on serving), and shuts the daemon down.
 - Format: two terminals and files, viewer area. Ships `releases/v1`,
   `releases/v2`, `traffic.py` and `docs/deploying.md`.
 
-- Requires: `muructl==0.1.0a39`; `curl`.
-  Variables `app_port` (8080) and `muru_run_dir` (`/tmp/muru-deploy`).
+- Requires: `muructl==0.1.0a48`; `curl`.
+  Variables `app_port` (9080) and `muru_run_dir` (`/tmp/muru-deploy`).
 
 - Source: `docs/howto/daemon.md`, gunicorn's signals documentation.
 
@@ -626,8 +627,8 @@ down.
 - Format: two terminals and files, viewer area. Ships `releases/v1`
   to `v3`, `traffic.py` and `docs/canary.md`.
 
-- Requires: `muructl==0.1.0a39`; `curl`. Variables
-  `app_port` (8080) and `muru_run_dir` (`/tmp/muru-canary`).
+- Requires: `muructl==0.1.0a48`; `curl`. Variables
+  `app_port` (9080) and `muru_run_dir` (`/tmp/muru-canary`).
 
 - Source: `docs/howto/rollouts.md`, `docs/howto/traffic.md`.
 
@@ -661,8 +662,8 @@ the daemon down.
   application, static files with a `.gz` variant, a report, two error
   pages), `site.toml` and `docs/nginx-and-the-edge.md`.
 
-- Requires: `muructl==0.1.0a39`; `curl`, `sed`.
-  Variables `app_port` (8080) and `muru_run_dir` (`/tmp/muru-edge`).
+- Requires: `muructl==0.1.0a48`; `curl`, `sed`.
+  Variables `app_port` (9080) and `muru_run_dir` (`/tmp/muru-edge`).
 
 - Source: `docs/howto/static-files.md`, `compression.md`,
   `file-hints.md`, `error-pages.md`, `virtual-hosts.md`.
@@ -676,7 +677,7 @@ Can an existing gunicorn deployment move to Muru one step at a time?
 Page 2 opens `docs/cutting-over.md` (a managed server release, a
 native release canaried against it, and when to choose which server)
 and `orders/orders.py`, whose responses name `SERVER_SOFTWARE`
-(`gunicorn/26.2.0`, then `muru/0.1.0a39`), starts the daemon and
+(`gunicorn/26.2.0`, then `muru/0.1.0a48`), starts the daemon and
 deploys `muructl deploy orders orders
 --server gunicorn -- gunicorn --workers 2 --bind '${server:bind}'
 orders:application`, shows gunicorn answering through the edge, the
@@ -693,8 +694,8 @@ another server.
 - Format: two terminals and files, viewer area. Ships `orders/`,
   `traffic.py` and `docs/cutting-over.md`.
 
-- Requires: `muructl==0.1.0a39`, `gunicorn==26.2.0`;
-  `curl`. Variables `app_port` (8080) and `muru_run_dir`
+- Requires: `muructl==0.1.0a48`, `gunicorn==26.2.0`;
+  `curl`. Variables `app_port` (9080) and `muru_run_dir`
   (`/tmp/muru-server`).
 
 - Source: `docs/howto/managed-servers.md`, `docs/howto/rollouts.md`.
@@ -746,6 +747,88 @@ page helps. The framework workshops (2 to 4) can be taken in any order
 after the first; a learner who uses only one framework takes that one.
 Each edits the project through actions (`file-write` appends,
 `editor-insert`, `editor-replace`), so the learner still types nothing.
+
+### What was checked against 0.1.0a48
+
+Checked on CPython 3.14, macOS, when the pins moved from 0.1.0a39.
+0.1.0a44 was checked on 2026-12-10 and never pinned; 0.1.0a48 on
+2026-12-18. Each time every workshop's actions were replayed in order,
+outside JupyterLab, against the release before and the new one from
+PyPI, with the workshops' frameworks, and the outputs compared line by
+line with times, process ids and paths taken out. Every workshop then
+self-tested against 0.1.0a48, on copies whose ports and run
+directories were moved off the defaults, three at a time.
+
+- The development certificate of `muructl run --https` is the entry
+  `localhost` of Muru's certificate store, in the state directory
+  (a42 #1194): `muru/state/certs/localhost.pem` with the welcome
+  page's `MURU_STATE_DIR`. It covers `localhost`, `127.0.0.1`, `::1`,
+  `APP.localhost` and `*.APP.localhost` and any `--host` name, and
+  is `reused` while it has every name a run asks for. `MURU_CACHE_DIR`
+  no longer touches it, and `CAROOT` naming a missing directory still
+  makes it self-signed with mkcert installed. I.3 and II.6 read it
+  there and no longer set `MURU_CACHE_DIR` (muru-workshops#33).
+
+- Every run prints `muru: APP is at http://APP.localhost:PORT/` after
+  the dashboard line (a42 #1194), the HTTPS address under `--https`,
+  and the first `--host` name since a45 (muruhq/muru#1277). I.1 page
+  3 and I.2 page 2 name it (#36); `watching` is still the last
+  startup line.
+
+- `muructl run` makes the project absolute as it starts (a41 #1156),
+  so `using [tool.muru] from`, `using [run] from`, the `static` line
+  and `--print-config`'s comments and `tls_cert` print absolute paths.
+  `--print-config` ends with the caps on what the application asks
+  for a request (a41 #1153). II.1 pages 3, 4 and 6, II.2 page 5, II.6
+  page 7 and I.6 page 2 no longer quote the relative paths (#37).
+
+- The default request deadline became 60s (a41 #1153). On 0.1.0a44 it
+  cut a request waiting at `breakpoint()` off with a 504
+  (muruhq/muru#1276); from a45 the deadline stops while a debugger
+  holds the request. On 0.1.0a48, 65 s before `attach` gave 200 and
+  `charged 12 for teapt`, and with nobody attached the request was
+  still waiting at 75 s, so II.8 is true as written (#35).
+
+- `muructl deploy` names the deployment it used, `muru: APP:
+  deployment APP (automatic: the application's name)`, then `(kept)`,
+  and the address line (a43 #1223, a42 #1198); a held deploy's
+  preview command is the last of its three lines, as I.8 and I.10 say
+  (#34). The warning 0.1.0a44 gave for a deploy from another
+  directory went in a45 (muruhq/muru#1279). `muructl apply` ends with
+  `muru: deployment shop (automatic: the file declares only the
+  application shop)`, which I.9 does not quote.
+
+- `muructl daemon status` gains `caps` and `disk` lines (a44 #1255,
+  #1258), and the automatic `shop.localhost` host takes the declared
+  host's routes from a45 (muruhq/muru#1278); no page depends on
+  either. `muructl status --processes` reads as before for WSGI.
+
+- The daemon's default listener has been `127.0.0.1:9080` since a42
+  (muruhq/muru#1197), as `muructl daemon start --help` says, so
+  `muructl run` and a daemon can be up at once. The four daemon
+  workshops (I.7 to I.10) default `app_port` to 9080, matching Muru's
+  documentation, and still pass `--listen` so the port can be moved;
+  I.7 page 2 says why (#32).
+
+- The dashboard gained the `Muru`, `Queued` and `Delayed` tiles, the
+  "Where the time went" and "What requests waited for" charts and a
+  bar of phases on each recent request (a46 #1296, #1297), which I.2
+  page 6 names (#41); I.6 page 5 names only the WebSockets tile, table
+  and chart, which are unchanged. The compact access line gains
+  `delay=` from 0.1 ms, before `reason=`, seen on ASGI lines only; the
+  JSON line gains the phase keys and `listener`, and `queue_ms`,
+  `app_ms` and `total_ms` are unchanged, so I.5's figures are too.
+
+- `--allow-public` became `--public` (a47 #1321), which II.1's
+  document names (#40).
+
+- Nothing else a page shows changed: II.4's and I.5's timings, the
+  stall sequences of II.4 page 5 and II.7, every answer of I.9 and
+  I.10's process tree are as before. A stopped daemon leaves empty
+  `l` and `t` directories in its run directory (muruhq/muru#1394), and
+  a run with `--tls-cert` and no `--host` shows itself at
+  `APP.localhost`, which the given certificate need not cover
+  (muruhq/muru#1395); II.6 page 6 does not quote that line.
 
 ### What was checked against 0.1.0a39
 
@@ -1652,7 +1735,8 @@ menu`, quizzes where a teammate's port belongs (`muru.local.toml`),
 shows `--print-config` marking each key the table set, and `muructl
 render menu menu` writing the release with nothing of the table. The
 manifest
-sets `MURU_CACHE_DIR` and `CAROOT` as Meet Muru 3 does.
+sets `CAROOT` as Meet Muru 3 does, and page 5 reads the certificate
+from `muru/state/certs/localhost.pem`.
 `docs/reload-and-https.md` sets what counts as a change beside
 gunicorn's, uvicorn's and Granian's reload options.
 
@@ -1819,8 +1903,9 @@ described, never installed, except in workshop 10.
 through an action. Shipped helpers such as `traffic.py` do the
 inspecting, so the commands on the page stay short.
 
-**Ports are variables.** `app_port` (default 8080) for HTTP,
-`https_port` (8443) where a workshop serves HTTPS, and
+**Ports are variables.** `app_port` for HTTP (8080 for `muructl run`,
+9080 where a workshop runs the daemon), `https_port` (8443) where a
+workshop serves HTTPS, and
 `dashboard_port` (8081) in every workshop that runs `muructl run`,
 Muru's own defaults. Every `muructl run` passes `--dashboard
 127.0.0.1:{{ dashboard_port }}`, or a run table the workshop writes
@@ -1940,9 +2025,8 @@ workshop is in the index and the README, and its entry here is true.
   proxy, since its own loopback address is another origin and cannot
   be framed.
 
-- Manifest `env` for settings every command needs, such as
-  `MURU_CACHE_DIR` and `CAROOT` in workshop 3, with paths relative to
-  the workspace.
+- Manifest `env` for settings every command needs, such as `CAROOT`
+  in workshop 3, with paths relative to the workspace.
 
 - A `shell` check that waits for a file a helper writes, up to ten
   seconds, where the helper outlasts the check's settle time
@@ -2060,6 +2144,16 @@ reload read release by release, and II.7 page 4 the GIL stall as this
 release answers it (muruhq/muru#836). Checking also corrected older
 errors in I.3, I.8, II.2, II.4 and II.7. Every workshop self-tested
 against it from PyPI.
+
+On 2026-12-18 the pins moved to 0.1.0a48, past 0.1.0a44, which was
+checked on 2026-12-10 and never pinned. The HTTPS workshops, I.3 and
+II.6, read the development certificate from Muru's certificate store
+in the workspace and no longer set `MURU_CACHE_DIR`
+(muru-workshops#33); pages that read `muructl run`'s startup lines
+name its address line and the absolute paths it now prints
+(#36, #37); I.8 and I.10 say the preview command is the last line a
+held deploy prints (#34); and I.2's dashboard page names the request
+phases (#41). Every workshop self-tested against it from PyPI.
 
 On 2026-12-02 the pins moved to 0.1.0a39. I.10 deploys gunicorn with
 `${server:bind}` (muru-workshops#31), and the links to Muru's

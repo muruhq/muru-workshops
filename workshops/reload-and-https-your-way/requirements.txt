@@ -1,2 +1,2 @@
-muructl==0.1.0a39
+muructl==0.1.0a48
 trustme==1.2.1

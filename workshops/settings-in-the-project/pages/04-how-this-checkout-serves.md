@@ -120,8 +120,8 @@ Stop the project and start it again, with the same command.
 muructl run notes
 ```
 
-Two new lines: `muru: using [run] from notes/muru.local.toml`, and a
-warning that the file `is not covered by the project's .gitignore`,
+Two new lines: `muru: using [run] from` and the full path of
+`notes/muru.local.toml`, and a warning that the file `is not covered by the project's .gitignore`,
 with what to do about it. The serving line now names port
 {{ other_port }}.
 

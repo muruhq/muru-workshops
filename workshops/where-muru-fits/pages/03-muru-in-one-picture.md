@@ -44,8 +44,11 @@ application, and started one worker. The lines starting `muru:` are
 `muructl` itself, saying where it serves, with how many workers and
 threads, where the application's data and built static files are kept
 (under `muru/state` in your workspace here), and what development mode
-does differently. The lines after that name the development dashboard, which the next workshop explains,
-the run's process id and admin socket, the directory `muructl`'s own
+does differently. The lines after that name the development dashboard,
+which the next workshop explains, the address the run shows itself at,
+`hello.localhost`, a name of the application's own that a browser on
+your own machine sends back to it, the run's process id and admin
+socket, the directory `muructl`'s own
 commands reach this run from, and the directory the run watches so a
 saved change starts a new release, which workshop 3 shows.
 

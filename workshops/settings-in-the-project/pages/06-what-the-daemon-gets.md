@@ -26,9 +26,11 @@ Every layer is there. `processes` came from the command line, the
 entrypoint, `threads` and `hooks` from `[tool.muru]`, `port` from
 `muru.local.toml` and `access_log` from `[tool.muru.run]`, and the
 rest are defaults. The output has the shape of the project's own
-tables, the application's settings and then a `[run]` table, and ends
-with the interpreter the run would use and the tables it takes from the
-project as they are written, `env` and `timeouts`.
+tables, the application's settings and then a `[run]` table, then
+the interpreter the run would use and the tables it takes from the
+project as they are written, `env` and `timeouts`. Its last line is
+the caps on what the application may ask for a request, all Muru's
+defaults here.
 
 The application's table is not only for `muructl run`. Deploying the
 project directory to Muru's daemon reads the same `[tool.muru]`, so

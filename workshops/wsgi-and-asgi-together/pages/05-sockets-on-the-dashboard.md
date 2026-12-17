@@ -116,7 +116,8 @@ for i in 1 2 3 4 5; do curl -s -o /dev/null --max-time 1 http://127.0.0.1:{{ app
 
 The last line before the site stopped is the closing line for the
 page's socket: `websocket=closed by=edge code=1001`, with however long
-the page was open. The page in its pane now says "closed".
+the page was open. `by=edge` names Muru as the side that closed it,
+rather than the page or the application. The page in its pane now says "closed".
 
 Under the daemon, a deploy drains the old release the same way: its
 workers close their sockets with 1001, and a client that reconnects

@@ -34,7 +34,7 @@ all.
 Where Muru fits among Python web servers, what it does while you
 develop, and how its daemon deploys releases without downtime, compared
 throughout with Apache and mod_wsgi, gunicorn, uvicorn and Granian.
-Each workshop installs Muru 0.1.0a39 into an environment of its own and
+Each workshop installs Muru 0.1.0a48 into an environment of its own and
 runs it in two terminals, with documents and the application shown
 above them. Workshops 7 to 10 run the daemon, which keeps its state
 in the workspace and its sockets in a short directory under `/tmp`;
@@ -113,7 +113,7 @@ A Flask, Django or FastAPI project taken through development under
 `muructl run` in depth: where its settings live, what each framework
 needs, the hooks around the fork, reload and HTTPS fitted to a real
 project, and what happens when a request hangs. Each workshop installs
-Muru 0.1.0a39, and the framework it teaches, into an environment of
+Muru 0.1.0a48, and the framework it teaches, into an environment of
 its own, keeps the run's data directory in its workspace, and names
 the Meet Muru workshop it builds on. Workshops 2 to
 4 can be taken in any order, or only the one for your framework.
@@ -180,8 +180,8 @@ a directory of its own; add `--with jupyter-server-proxy` to the `uvx`
 command so the workshops can show the application in a pane.
 
 The workshops run on Linux and macOS, which Muru has wheels for, and
-serve on port 8080 unless you change the port in a workshop's Variables
-dialog.
+serve on port 8080, or 9080 where they run the Muru daemon, unless you
+change the port in a workshop's Variables dialog.
 
 To use Muru for your own applications afterwards, install the command
 once with `uv tool install muructl`, then serve an application with

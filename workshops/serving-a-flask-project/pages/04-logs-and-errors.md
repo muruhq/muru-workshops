@@ -128,6 +128,6 @@ out=$(curl -s --max-time 2 -H 'Accept: text/html' http://127.0.0.1:{{ app_port }
 ```
 
 The pane shows Muru's development error page, with the traceback of
-the view down to the `raise`, and the access log line ends
+the view down to the `raise`, and the access log line carries
 `reason=app_error`. Nothing in the project's code changed: the setting
 came from the table, through the environment, to the factory.

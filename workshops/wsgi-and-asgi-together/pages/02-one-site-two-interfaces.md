@@ -51,8 +51,8 @@ command line, `muructl run` reads the `[tool.muru]` table.
 muructl run --port {{ app_port }} --dashboard 127.0.0.1:{{ dashboard_port }}
 ```
 
-The first line, `muru: using [tool.muru] from ./pyproject.toml`, says
-where the settings came from. Then the host preloaded `web:app`, found
+The first line, `muru: using [tool.muru] from` and the full path of
+`pyproject.toml` in your workspace, says where the settings came from. Then the host preloaded `web:app`, found
 it to be WSGI and the `api` mount's `api:app` to be ASGI, and forked
 two workers, each holding both applications from the same preload.
 

@@ -21,8 +21,7 @@ env:
   PAGER: cat
   PYTHONUNBUFFERED: "1"
   PYTHONDONTWRITEBYTECODE: "1"
-  MURU_CACHE_DIR: muru-cache
-  CAROOT: muru-cache/no-mkcert
+  CAROOT: muru/no-mkcert
 environment:
   requirements: requirements.txt
 variables:

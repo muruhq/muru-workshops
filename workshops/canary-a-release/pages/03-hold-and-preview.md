@@ -22,7 +22,7 @@ gives it no traffic.
 muructl deploy greeter releases/v2 --hold
 ```
 
-The second line it prints names the command that previews the held
+The last line it prints names the command that previews the held
 release.
 
 ```{execute}

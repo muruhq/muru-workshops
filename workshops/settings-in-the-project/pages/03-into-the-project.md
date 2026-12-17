@@ -51,8 +51,8 @@ project's directory and the port.
 muructl run notes --port {{ app_port }} --dashboard 127.0.0.1:{{ dashboard_port }}
 ```
 
-The first line, `muru: using [tool.muru] from notes/pyproject.toml`,
-says where the settings came from, and the rest are as before: two
+The first line, `muru: using [tool.muru] from` and the full path of
+`notes/pyproject.toml`, says where the settings came from, and the rest are as before: two
 workers of two threads, each printing its line from the hooks module.
 The project directory is where the host runs, as `--chdir` made it
 before, so the import of `notes` finds `notes/notes.py`.

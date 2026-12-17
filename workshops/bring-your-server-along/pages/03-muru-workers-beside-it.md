@@ -16,7 +16,7 @@ starts beside the gunicorn release with no traffic.
 muructl deploy orders orders --entrypoint orders:application --processes 2 --hold
 ```
 
-The second line it prints names the command that previews the held
+The last line it prints names the command that previews the held
 release.
 
 ```{execute}
@@ -28,7 +28,7 @@ muructl release list orders
 
 `r1` is gunicorn and serves; `r2` is two Muru workers of four threads,
 held. Everyone still gets gunicorn. A preview of `r2` gets Muru, which
-names itself `muru/0.1.0a39`. The `Muru-Preview` header carries the
+names itself `muru/0.1.0a48`. The `Muru-Preview` header carries the
 release's ID and a secret the daemon keeps for it, which `muructl
 preview orders@r2 --header` prints.
 

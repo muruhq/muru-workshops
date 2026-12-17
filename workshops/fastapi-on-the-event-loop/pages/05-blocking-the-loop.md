@@ -61,7 +61,7 @@ python stall.py {{ app_port }}
 :label: The stalled worker was replaced
 :substrate: shell
 :trigger: after:run-stall
-out=$(curl -s --max-time 2 http://127.0.0.1:{{ app_port }}/where/async); printf '%s\n' "$out" | grep -o '"thread":"muru-loop"' && echo "A new worker serves." || { echo "${out:-Nothing answers on port {{ app_port }}.}"; exit 1; }
+out=$(curl -s --max-time 2 http://127.0.0.1:{{ app_port }}/where/async); printf '%s\n' "$out" | grep -q '"thread":"muru-loop"' && echo "A new worker serves." || { echo "${out:-Nothing answers on port {{ app_port }}.}"; exit 1; }
 ```
 
 Both requests got `502`. In the terminal on the left:

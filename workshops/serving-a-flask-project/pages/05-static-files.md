@@ -58,8 +58,8 @@ dir = "shop/static"
 muructl run shop --port {{ app_port }} --dashboard 127.0.0.1:{{ dashboard_port }}
 ```
 
-The startup lines include `muru: static /static/ from shop/shop/static`,
-below the `muru: static` line that names the run's own directory for
+The startup lines include `muru: static /static/ from` and the full
+path of `shop/shop/static`, below the `muru: static` line that names the run's own directory for
 built static files.
 Open the shop once more, and look at the stylesheet's access log line.
 
@@ -79,7 +79,7 @@ Open the shop once more, and look at the stylesheet's access log line.
 :area: viewer
 ```
 
-`200 GET /static/shop.css` now ends `reason=static` and names no
+`200 GET /static/shop.css` now carries `reason=static` and names no
 worker: the edge answered from the directory, with an `ETag` and
 `Last-Modified`, and the workers never saw the request. A path under
 `/static/` that has no file still reaches Flask. `muructl logs

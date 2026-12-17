@@ -68,13 +68,16 @@ meanwhile wait for one to be ready.
 `--https` serves HTTPS beside HTTP, on `--https-port`. With
 [mkcert](https://mkcert.dev) installed and its CA trusted, Muru asks
 it for a certificate that browsers trust; without it, Muru makes a
-self-signed one. Either way the certificate is kept in Muru's cache
-directory and reused while its names stay the same.
+self-signed one. Either way the certificate is kept in Muru's
+certificate store, in its state directory, shared by every run, and
+made again only when it lacks a name a run needs or nears expiry. It
+covers `localhost`, `127.0.0.1`, `::1` and the application's own names,
+`APP.localhost` and `*.APP.localhost`.
 
-- `--host NAME` adds a name to the development certificate beside
-  `localhost`, `127.0.0.1` and `::1`, for a project reached as
-  `menu.test` through a hosts file entry or a tunnel. A new name makes
-  a new certificate.
+- `--host NAME` adds a name to the development certificate, for a
+  project reached as `menu.test` through a hosts file entry or a
+  tunnel, and the run shows itself at the first such name. A new name
+  makes a new certificate.
 
 - `--https-only` answers plain HTTP with a redirect to the same path
   over HTTPS, to test what a site does behind a redirect from `http:`.

@@ -71,6 +71,13 @@ Read the startup lines from the top:
 - `muru: dashboard on ...` is where the dashboard is, which the last
   page opens.
 
+- `muru: shop is at http://shop.localhost:{{ app_port }}/` is the
+  address the run shows itself at, and opens with `--open`: a name of
+  the application's own, which a browser sends to your own machine, so
+  each project keeps its cookies apart from the next. This workshop
+  shows the shop through JupyterLab instead, which works wherever
+  JupyterLab runs.
+
 - `muru: pid ...` is the process id of `muructl run` itself, written
   to a file so that a script which started the run in the background
   can stop it.

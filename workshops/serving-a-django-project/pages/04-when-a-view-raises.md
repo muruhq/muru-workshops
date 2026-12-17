@@ -65,7 +65,7 @@ for i in 1 2 3 4 5 6 7 8 9 10; do out=$(curl -s --max-time 2 -H 'Accept: applica
 ```
 
 Now the pane has Muru's error page, the traceback without the local
-variables, and the access log line ends `reason=app_error`, as it
+variables, and the access log line carries `reason=app_error`, as it
 would for a Flask or FastAPI project. Django's page tells you more
 about one failure; Muru's records every failure the same way, in the
 access log, the metrics and the dashboard. Either is a sound choice in

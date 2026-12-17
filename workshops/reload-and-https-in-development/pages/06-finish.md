@@ -19,8 +19,8 @@ You have reloaded an application and served it over HTTPS under
   Granian would stop.
 
 - `--https` added a TLS listener with a development certificate kept
-  in the cache directory, self-signed unless mkcert's authority is
-  there to issue it.
+  in Muru's certificate store, in its state directory, self-signed
+  unless mkcert's authority is there to issue it.
 
 - Over TLS the edge and the client agreed on HTTP/2, and your code
   saw `https` as its scheme and the TLS details in `muru.tls`, with no

@@ -83,7 +83,7 @@ table, and the table over the defaults; lists such as `hosts` and the
 reload patterns add across the layers, and a boolean a file turns on
 has a flag to turn it off for one run (`--no-reload`, `--no-https`).
 Every key is checked, and a key a table does not know stops the run
-with a list of the keys it does. `--bind` and `--allow-public`, which
+with a list of the keys it does. `--bind` and `--public`, which
 serve beyond loopback, have no key and are typed each time.
 
 The application's table is not only for development. The daemon reads

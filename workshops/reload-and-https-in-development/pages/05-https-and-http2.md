@@ -29,13 +29,18 @@ muructl run greeting:application --port {{ app_port }} --dashboard 127.0.0.1:{{ 
 ```
 
 The `serving` line now names both addresses, and a new line says
-`muructl` made a self-signed certificate for `localhost`, `127.0.0.1`
-and `::1`, kept in `muru-cache/certs/`. It is reused on later runs. On
-your own machine, with [mkcert](https://github.com/FiloSottile/mkcert)
+`muructl` made a self-signed certificate for `localhost`, `127.0.0.1`,
+`::1` and the application's own names, `greeting.localhost` and
+`*.greeting.localhost`. It is kept in Muru's certificate store, in its
+state directory, which this workshop puts in your workspace:
+`muru/state/certs/localhost.pem`. Every run shares it, and it is made
+again only when it lacks a name a run needs or nears expiry. On your
+own machine, with [mkcert](https://github.com/FiloSottile/mkcert)
 installed, the certificate is issued by mkcert's local authority
 instead and browsers trust it; this workshop points `CAROOT` at an
 empty directory so the certificate is self-signed everywhere, and the
-next line tells you about mkcert.
+next line tells you about mkcert. The `is at` line now gives the HTTPS
+address.
 
 Ask over plain HTTP first.
 
@@ -64,7 +69,7 @@ explanation: "The edge accepts `h2` in the TLS handshake (ALPN), so the request 
 :id: curl-https
 :session: client
 :wait: prompt
-curl -s --cacert muru-cache/certs/dev.pem https://localhost:{{ https_port }}/
+curl -s --cacert muru/state/certs/localhost.pem https://localhost:{{ https_port }}/
 ```
 
 The scheme is `https`, the protocol HTTP/2.0, and the TLS version and
@@ -75,7 +80,7 @@ the environ. The handshake itself is in curl's verbose output.
 :id: curl-verbose
 :session: client
 :wait: prompt
-curl -s -v -o /dev/null --cacert muru-cache/certs/dev.pem https://localhost:{{ https_port }}/ 2>&1 | grep -E 'ALPN|^< HTTP'
+curl -s -v -o /dev/null --cacert muru/state/certs/localhost.pem https://localhost:{{ https_port }}/ 2>&1 | grep -E 'ALPN|^< HTTP'
 ```
 
 ```{verify}
@@ -83,7 +88,7 @@ curl -s -v -o /dev/null --cacert muru-cache/certs/dev.pem https://localhost:{{ h
 :label: The application is reached over HTTP/2 with TLS
 :substrate: shell
 :trigger: after:curl-https
-out=$(curl -sS --max-time 2 --cacert muru-cache/certs/dev.pem https://localhost:{{ https_port }}/ 2>&1); printf '%s\n' "$out" | grep 'Scheme https, protocol HTTP/2.0' || { printf '%s\n' "$out"; exit 1; }
+out=$(curl -sS --max-time 2 --cacert muru/state/certs/localhost.pem https://localhost:{{ https_port }}/ 2>&1); printf '%s\n' "$out" | grep 'Scheme https, protocol HTTP/2.0' || { printf '%s\n' "$out"; exit 1; }
 ```
 
 A browser pane cannot show this: through JupyterLab's proxy the

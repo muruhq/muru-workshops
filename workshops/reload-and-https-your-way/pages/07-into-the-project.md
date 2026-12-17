@@ -53,8 +53,8 @@ command is now the directory alone.
 muructl run menu
 ```
 
-The first line, `muru: using [tool.muru] from menu/pyproject.toml`,
-says where the settings came from, and the rest are the lines the flags
+The first line, `muru: using [tool.muru] from` and the full path of
+`menu/pyproject.toml`, says where the settings came from, and the rest are the lines the flags
 gave: HTTPS with HTTP redirecting to it, the certificate from
 `certs/server.pem`, and the watched patterns with their exception.
 
@@ -115,8 +115,9 @@ the `[run]` table it prints.
 muructl run menu --print-config | sed -n '/^\[run\]/,/^$/p'
 ```
 
-Every key the table sets is marked `[tool.muru.run] in
-menu/pyproject.toml`, and the rest are defaults. `https` stays `false`:
+Every key the table sets is marked `[tool.muru.run] in` and the full
+path of `menu/pyproject.toml`, with `tls_cert` and `tls_key` as full
+paths too, and the rest are defaults. `https` stays `false`:
 it is the mode that serves HTTPS beside HTTP, and `https_only` the one
 the table chose.
 
